@@ -565,7 +565,7 @@ function renderExplore(app){
   ${demoBanner()}
   <div class="era-tabs" role="tablist" aria-label="시대 선택">
     ${eras.map(e=>`<button class="era-tab ${e===exploreEra?'active':''}" data-era-tab="${e}" role="tab" aria-selected="${e===exploreEra}">
-      <span class="dot"></span><span><span class="t-name">${e==='선사'?'선사 미술':e==='고대'?'고대 미술':'중세 미술'}</span><span class="t-sub">${e==='선사'?'동굴·비너스·거석':e==='고대'?'메소포타미아·그리스·로마':'초기 기독교·비잔틴·고딕'}</span></span>
+      <span class="dot"></span><span><span class="t-name">${e==='선사'?'선사 미술':e==='고대'?'고대 미술':'중세 미술'}</span><span class="t-sub">${e==='선사'?'동굴·비너스·거석·천문판':e==='고대'?'메소포타미아·이집트·그리스·로마':'초기기독교·비잔틴·로마네스크·고딕'}</span></span>
       <span class="t-count">${eraStamped(e)}/${eraTotal(e)}</span>
     </button>`).join('')}
   </div>
