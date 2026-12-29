@@ -49,9 +49,13 @@ h1,h2,h3,h4,.serif{font-family:var(--serif);letter-spacing:-.01em}
   .brand{flex:1 1 0;min-width:0}
   .brand-seal{width:34px;height:34px;font-size:12px}
   .brand-title{font-size:15px}
-  .nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-  .nav button{justify-content:center;padding:6px 4px;font-size:12.5px;gap:3px;min-height:44px}
+  .nav{order:3;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .nav button{justify-content:center;padding:6px 1px;font-size:11.8px;gap:2px;min-height:44px;white-space:nowrap;letter-spacing:-.02em}
   .top-progress{margin-left:auto;font-size:12px;padding:5px 10px}
+}
+@media(max-width:350px){
+  .nav{gap:2px}
+  .nav button{font-size:10.2px;gap:1px;padding:6px 0;letter-spacing:-.04em}
 }
 
 /* ---------- shared ---------- */
@@ -321,6 +325,108 @@ main{padding:22px 0 60px;position:relative;z-index:1}
 .review-card a{font-size:13px;color:#1d5c6b;font-weight:700;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
 .hs-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
 
+/* ---------- memory ---------- */
+.mem-hero{padding:24px 28px}
+.mem-hero h1{font-size:clamp(22px,3.2vw,30px)}
+.mem-hero p{font-size:14.5px}
+.mem-era-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.mem-era-tab{min-height:60px;border-radius:15px;background:var(--paper);border:1.5px solid var(--line);padding:9px 12px;text-align:left;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow2);transition:.16s;min-width:0}
+.mem-era-tab:hover{border-color:#d4bd8c;transform:translateY(-1px)}
+.mem-era-tab .dot{width:11px;height:11px;border-radius:50%;flex:none;background:#b8893b}
+.mem-era-tab[data-era="선사"] .dot{background:var(--pre)}
+.mem-era-tab[data-era="고대"] .dot{background:var(--anc)}
+.mem-era-tab[data-era="중세"] .dot{background:var(--med)}
+.mem-era-tab[data-era="전체 랜덤"] .dot{background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.mem-era-tab .mt-txt{min-width:0;flex:1}
+.mem-era-tab .mt-name{display:block;font-weight:800;font-size:15.5px;line-height:1.25;white-space:nowrap}
+.mem-era-tab .mt-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem-era-tab .mt-count{margin-left:auto;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold);white-space:nowrap;flex:none}
+.mem-era-tab.active{background:var(--navy2);color:#fff;border-color:var(--gold)}
+.mem-era-tab.active .mt-sub{color:#d8caab}
+.mem-era-tab.active .mt-count{color:#f0d9a8}
+.mem-era-tab.locked{background:#efe8d9;border-style:dashed;color:#8d806c}
+.mem-era-tab.locked .dot{background:#c9bca2}
+.mem-era-tab.locked .mt-sub{color:#9a8b70}
+.mem-era-tab .mt-lock{margin-left:auto;font-size:16px;line-height:1;flex:none}
+.mem-controls{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.mem-controls .mem-ctl-lbl{font-size:13px;font-weight:800;color:#5b4d36}
+.mem-controls .diff-switch{margin-left:0}
+.mem-controls .diff-switch button{min-height:40px}
+.mem-controls .mem-shuffle{margin-left:auto}
+.mem-controls .chip{font-size:13px}
+.mem-hud{margin-top:12px}
+.mem-board{margin-top:12px}
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:0 auto;perspective:1400px}
+.mcard{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:transparent;perspective:900px;min-width:0;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.2,.75,.25,1);border-radius:16px;display:block}
+.mcard.flipped .mcard-inner{transform:rotateY(180deg)}
+.mface{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:block}
+.mback{background:radial-gradient(circle at 30% 22%,#2b426b 0%,#1a2a47 55%,#131e33 100%);border:2px solid var(--gold);box-shadow:0 6px 16px rgba(22,35,58,.28),inset 0 0 0 3px rgba(22,35,58,.55);display:flex;align-items:center;justify-content:center}
+.mback::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,179,108,.55);border-radius:11px;pointer-events:none}
+.mback::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(217,179,108,.08) 0 2px,transparent 2px 12px);pointer-events:none}
+.mback .m360{position:relative;z-index:1;font-family:var(--serif);font-weight:800;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;color:#e6c47a;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.4);text-align:center}
+.mback .m360 small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:#cdb583;font-weight:700;margin-top:5px}
+.mfront{transform:rotateY(180deg);background:var(--paper);border:2px solid var(--line);box-shadow:0 6px 16px rgba(22,35,58,.18)}
+.mfront-photo{background:#e9e0cc}
+.mfront-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mfront-word{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 9px;text-align:center;background:linear-gradient(180deg,#fffaf0,#fbf3e2)}
+.mword{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}
+.mword-era{font-size:11px;padding:2px 9px}
+.mword-name{font-family:var(--serif);font-weight:800;font-size:16px;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.mword-hint{font-size:12px;color:#6e6352;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;max-width:100%}
+.mword-region{font-size:11px;color:#8a7a5c;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcheck{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:#2e7d4f;color:#fff;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}
+.mcard.matched .mcheck{display:flex}
+.mcard.matched .mfront{border-color:#5cb378;box-shadow:0 0 0 3px #6db58a,0 0 0 6px rgba(217,179,108,.55),0 8px 18px rgba(46,125,79,.2)}
+.mcard.matched .mfront-word{background:linear-gradient(180deg,#f7fbf1,#e9f4e4)}
+.mcard.matched{cursor:default}
+.mcard.wrong .mfront{border-color:#e07a6c;box-shadow:0 0 0 3px rgba(224,122,108,.6)}
+.mcard:not(.flipped):not(.matched):hover .mcard-inner{transform:translateY(-3px)}
+.mcard:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:16px}
+.mem-stars{font-size:40px;line-height:1.1;letter-spacing:6px;margin:4px 0 0}
+.mem-stars .on{color:#d9a43a;text-shadow:0 2px 5px rgba(184,137,59,.35)}
+.mem-stars .off{color:#d9cbb0}
+.mem-result{border:1.5px solid #d9b36c;background:linear-gradient(180deg,#fffaf0,#fbf1d9);margin-top:12px}
+.mem-result .result-score{padding-top:4px}
+.mem-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);z-index:210;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;justify-content:center;max-width:min(94vw,580px);background:#16233a;color:#fdf4e0;border:1px solid rgba(217,179,108,.6);border-radius:16px;padding:8px 10px 8px 14px;box-shadow:0 10px 28px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:.22s;font-size:13.5px;font-weight:700}
+.mem-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mem-toast .mt-ok{color:#ffe4a8}
+.mem-toast a.mt-vr{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px;border-radius:11px;background:linear-gradient(180deg,#d9b36c,#b8893b);color:#16233a;font-weight:800;font-size:13px;text-decoration:none;line-height:1.2}
+.mem-toast a.mt-vr:hover{filter:brightness(1.05)}
+@media(max-width:600px){
+  .mem-hero{padding:18px 18px}
+  .mem-hero h1{font-size:21px}
+  .mem-hero p{font-size:13px;line-height:1.55}
+  .mem-era-chip{display:none}
+  .mem-era-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .mem-era-tab{padding:8px 9px;gap:7px;min-height:54px}
+  .mem-era-tab .mt-name{font-size:14px}
+  .mem-era-tab .mt-sub{font-size:10.5px}
+  .mem-era-tab .mt-count{font-size:13.5px}
+  .mem-controls .mem-shuffle{margin-left:0}
+  .mem-hud{padding:10px 12px}
+  .mem-hud .hud-pill{font-size:12px;padding:5px 9px}
+  .mem-hud .hud-pill b{font-size:13px}
+  .mem-grid{gap:6px}
+  .mcard{aspect-ratio:3/4}
+  .mcard-inner,.mface{border-radius:11px}
+  .mfront{border-width:1.5px}
+  .mfront-word{padding:6px 4px;gap:0}
+  .mword{gap:3px}
+  .mword-era{font-size:9px;padding:1px 6px}
+  .mword-name{font-size:11px;line-height:1.24}
+  .mword-hint{font-size:8.8px;line-height:1.25;-webkit-line-clamp:2}
+  .mword-region{display:none}
+  .mback{border-width:1.5px}
+  .mback::before{inset:4px;border-radius:8px}
+  .mback .m360{font-size:21px}
+  .mback .m360 small{font-size:6.5px;letter-spacing:.12em;margin-top:3px}
+  .mcheck{width:17px;height:17px;font-size:10px;top:3px;right:3px}
+  .mem-stars{font-size:34px}
+  .mem-toast{bottom:12px;font-size:12.5px;padding:7px 8px 7px 11px}
+  .mem-toast a.mt-vr{font-size:12px;min-height:38px;padding:5px 10px}
+}
+
 /* ---------- codex ---------- */
 .codex-progress{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow2);margin-top:14px}
 .codex-progress .cp-txt{font-weight:700}
@@ -384,6 +490,7 @@ footer b{color:#5b4d36}
       <button data-mode="explore">🧭 탐험대</button>
       <button data-mode="dilemma">🔍 딜레마</button>
       <button data-mode="arcade">⚡ 아케이드</button>
+      <button data-mode="memory">🃏 메모리</button>
       <button data-mode="codex">📖 VR 도감</button>
     </nav>
     <div class="top-progress" title="모은 스탬프">🏅 <b id="stampTotal">0</b><span>/ <span id="stampMax">40</span></span></div>
@@ -422,14 +529,14 @@ const PLAYABLE_TOTAL = IS_FULL ? 40 : FREE_LIMIT;
    STATE / STORAGE
    ============================================================ */
 const STORE_KEY = 'vrArtGame.v1.' + EDITION;
-const DEFAULT_STATE = {stamps:{}, best:0, name:'', difficulty:'basic'};
+const DEFAULT_STATE = {stamps:{}, best:0, name:'', difficulty:'basic', memoryBest:{}};
 let state = loadState();
 function loadState(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return {...DEFAULT_STATE, stamps:{}};
     const p = JSON.parse(raw);
-    return {...DEFAULT_STATE, ...p, stamps: p.stamps || {}};
+    return {...DEFAULT_STATE, ...p, stamps: p.stamps || {}, memoryBest: p.memoryBest || {}};
   }catch(e){ return {...DEFAULT_STATE, stamps:{}}; }
 }
 function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
@@ -517,11 +624,12 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getEle
    ROUTER
    ============================================================ */
 let currentMode = 'explore';
-const VALID_MODES = ['explore','dilemma','arcade','codex'];
+const VALID_MODES = ['explore','dilemma','arcade','memory','codex'];
 function setMode(mode, {push=false} = {}){
   if(!VALID_MODES.includes(mode)) mode = 'explore';
   if(arc.timerId){ clearInterval(arc.timerId); arc.timerId=null; }
   if(arc.advTimer){ clearTimeout(arc.advTimer); arc.advTimer=null; }
+  if(mode!=='memory' && currentMode==='memory' && mem.phase!=='idle') memLeave();
   currentMode = mode;
   state.lastMode = mode; saveState();
   try{
@@ -540,6 +648,7 @@ function render(){
   if(currentMode==='explore') renderExplore(app);
   else if(currentMode==='dilemma') renderDilemma(app);
   else if(currentMode==='arcade') renderArcade(app);
+  else if(currentMode==='memory') renderMemory(app);
   else renderCodex(app);
 }
 
@@ -631,6 +740,7 @@ function renderExplore(app){
       <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="explore">🧭 탐험대 링크 복사</button>
       <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="dilemma">🔍 딜레마 링크 복사</button>
       <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="arcade">⚡ 아케이드 링크 복사</button>
+      <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="memory">🃏 메모리 링크 복사</button>
       <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="codex">📖 도감 링크 복사</button>
       <button class="btn btn-sm btn-danger" data-action="ask-reset">♻️ 진행 기록 초기화</button>
     </div>
@@ -872,7 +982,7 @@ function handleModalClick(e){
 
   // ---- reset confirm modal ----
   if(act==='do-reset'){
-    state = {...DEFAULT_STATE, stamps:{}}; saveState();
+    state = {...DEFAULT_STATE, stamps:{}, memoryBest:{}}; saveState();
     closeModal(); session=null; resetArcade(); toast('진행 기록을 모두 지웠어요'); render(); return;
   }
 
@@ -933,7 +1043,7 @@ function openResetModal(){
   modalOpen(`<div style="text-align:center;padding:6px 2px 2px">
     <div style="font-size:40px">♻️</div>
     <h2 class="serif" style="margin:6px 0 6px;font-size:22px">진행 기록을 모두 지울까요?</h2>
-    <p style="color:#6e6352;font-size:14.5px;margin:0 0 4px">모은 스탬프(<b>${stampCount()}개</b>), 아케이드 최고 기록(<b>${state.best}점</b>), 도감 기록이 이 기기에서 사라져요.</p>
+    <p style="color:#6e6352;font-size:14.5px;margin:0 0 4px">모은 스탬프(<b>${stampCount()}개</b>), 아케이드 최고 기록(<b>${state.best}점</b>), 메모리 최고 기록, 도감 기록이 이 기기에서 사라져요.</p>
     <div class="session-actions" style="justify-content:center">
       <button class="btn btn-ghost" data-action="modal-close">취소</button>
       <button class="btn btn-danger" data-action="do-reset" style="font-weight:800">기록 지우기</button>
@@ -1301,6 +1411,287 @@ function renderArcade(app){
 }
 
 /* ============================================================
+   MEMORY MODE (era memory match: photo card ↔ word card)
+   ============================================================ */
+const MEM_ERAS = ['선사','고대','중세','전체 랜덤'];
+const MEM_PAIRS_FULL = [4,6,8];
+let mem = {phase:'idle', era:'선사', pairs:6, cards:[], flipped:[], matched:{}, attempts:0, pairsTotal:0, startedAt:0, endAt:0, elapsed:0, timerId:null, flipTimer:null, matchTimers:[], toastTimer:null, locked:false, stars:0, newRecord:false};
+
+function memEraLocked(era){ return !IS_FULL && era !== '선사'; }
+function memEraMeta(era){
+  if(era === '선사') return {sub: IS_FULL ? '12곳 · 동굴·비너스·거석·천문판' : '무료 4쌍 · 선사 4곳', count: IS_FULL ? 12 : FREE_LIMIT};
+  if(era === '고대') return {sub:'12곳 · 메소포타미아·이집트·그리스·로마', count:12};
+  if(era === '중세') return {sub:'16곳 · 초기기독교·비잔틴·로마네스크·고딕', count:16};
+  return {sub:'40곳에서 무작위', count:40};
+}
+function memPool(era){ return SITES.filter(s=>isPlayable(s) && (era === '전체 랜덤' || s.era === era)); }
+function memBestKey(){ return mem.era + '|' + mem.pairsTotal; }
+function memBest(){ return (state.memoryBest || {})[memBestKey()] || null; }
+function memFmtBest(b){ return b ? `${b.attempts}회 · ${fmtTime(b.time)}` : '—'; }
+function memStars(pairs, attempts){
+  if(!attempts) return 1;
+  const ratio = attempts / Math.max(1, pairs);
+  if(ratio <= 1.5) return 3;
+  if(ratio <= 2.25) return 2;
+  return 1;
+}
+function memElapsedNow(){ return mem.startedAt ? Math.max(0, Math.floor((Date.now() - mem.startedAt) / 1000)) : 0; }
+function memClearTimers(){
+  if(mem.timerId){ clearInterval(mem.timerId); mem.timerId = null; }
+  if(mem.flipTimer){ clearTimeout(mem.flipTimer); mem.flipTimer = null; }
+  (mem.matchTimers || []).forEach(t=>clearTimeout(t)); mem.matchTimers = [];
+}
+function memHideToast(){
+  if(mem.toastTimer){ clearTimeout(mem.toastTimer); mem.toastTimer = null; }
+  const t = document.getElementById('memToast');
+  if(t){ t.classList.remove('show'); t.innerHTML = ''; }
+}
+function memLeave(){
+  memClearTimers(); memHideToast();
+  mem.phase = 'idle'; mem.locked = false; mem.flipped = [];
+}
+function startMemoryRound(){
+  if(!MEM_ERAS.includes(mem.era) || memEraLocked(mem.era)) mem.era = '선사';
+  if(!IS_FULL) mem.pairs = FREE_LIMIT;
+  else if(!MEM_PAIRS_FULL.includes(mem.pairs)) mem.pairs = 6;
+  memClearTimers(); memHideToast();
+  const pool = memPool(mem.era);
+  const want = Math.max(1, Math.min(IS_FULL ? mem.pairs : FREE_LIMIT, pool.length));
+  mem.pairsTotal = want;
+  const picked = shuffle(pool).slice(0, want);
+  mem.cards = shuffle(picked.flatMap(s=>[{id:s.id, kind:'photo'}, {id:s.id, kind:'word'}]));
+  mem.flipped = []; mem.matched = {}; mem.attempts = 0; mem.startedAt = 0; mem.endAt = 0; mem.elapsed = 0;
+  mem.locked = false; mem.stars = 0; mem.newRecord = false;
+  mem.phase = 'playing';
+  renderMemory();
+}
+function memPickEra(era){
+  if(!MEM_ERAS.includes(era)) return;
+  if(memEraLocked(era)){ openMemLockModal(era); return; }
+  if(era === mem.era && mem.phase !== 'done') return;
+  mem.era = era; startMemoryRound();
+}
+function openMemLockModal(era){
+  modalOpen(`<div style="text-align:center;padding:8px 4px 4px">
+    <div style="font-size:46px;line-height:1.1">🔒</div>
+    <h2 class="serif" style="margin:8px 0 6px;font-size:24px">${esc(era)} 메모리는 잠겨 있어요</h2>
+    <div class="demo-banner" style="text-align:left;margin:12px 0 0"><span class="ico">📚</span><div>무료 체험판에서는 <b>선사 미술 4곳(4쌍)</b>만 열려 있어요.<br><b>전자책 부록 또는 수업 패키지</b>에서 전체 40유적을 열 수 있어요.</div></div>
+    <button class="btn btn-navy" style="margin-top:16px" data-action="modal-close">확인</button>
+  </div>`, {narrow:true});
+}
+function memWordHtml(s){
+  return `<span class="mword">
+      <span class="mword-era era-badge era-${eraCls(s.era)}">${esc(s.era)}</span>
+      <span class="mword-name">${esc(s.name)}</span>
+      <span class="mword-hint">${esc(s.subtitle)}</span>
+      <span class="mword-region">📍 ${esc(s.region.split(' (')[0])}</span>
+    </span>`;
+}
+function memCardHtml(c, i){
+  const s = siteById(c.id); if(!s) return '';
+  const matched = !!mem.matched[c.id];
+  const on = matched || mem.flipped.includes(i);
+  const front = c.kind === 'photo'
+    ? `<img src="${THUMBS[c.id] || ''}" alt="" draggable="false" decoding="async">`
+    : memWordHtml(s);
+  return `<button type="button" class="mcard ${on ? 'flipped' : ''} ${matched ? 'matched' : ''}" data-action="mem-flip" data-i="${i}" data-id="${c.id}" data-kind="${c.kind}" aria-label="메모리 카드 ${i + 1}${matched ? ' · 짝 맞춤' : ''}" aria-pressed="${on}">
+      <span class="mcard-inner">
+        <span class="mface mback" aria-hidden="true"><span class="m360">360°<small>VR ART</small></span></span>
+        <span class="mface mfront ${c.kind === 'photo' ? 'mfront-photo' : 'mfront-word'}">${front}<span class="mcheck" aria-hidden="true">✓</span></span>
+      </span>
+    </button>`;
+}
+function memMatchedSites(){
+  const ids = []; mem.cards.forEach(c=>{ if(!ids.includes(c.id)) ids.push(c.id); });
+  return ids.map(id=>siteById(id)).filter(Boolean);
+}
+function memResultHtml(){
+  const stars = mem.stars || 1;
+  const starHtml = [0,1,2].map(i=>`<span class="${i < stars ? 'on' : 'off'}">${i < stars ? '★' : '☆'}</span>`).join('');
+  const best = memBest();
+  return `<div class="card pad mem-result" id="memResult">
+    <div class="result-score">
+      <div style="font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:800">MEMORY COMPLETE</div>
+      <div class="mem-stars" aria-label="별점 ${stars}개">${starHtml}</div>
+      <h2 class="serif" style="margin:4px 0 0;font-size:clamp(22px,3vw,28px)">${esc(mem.era === '전체 랜덤' ? '전체 랜덤' : mem.era + ' 미술')} ${mem.pairsTotal}쌍 완성!</h2>
+      <div class="result-stats"><span>🔁 시도 ${mem.attempts}회</span><span>⏱️ ${fmtTime(mem.elapsed)}</span><span>⭐ 별점 ${stars}/3</span></div>
+      ${mem.newRecord
+        ? `<div class="hs-note" style="color:#8a6a28;font-weight:800">🏆 새 최고 기록! ${mem.attempts}회 · ${fmtTime(mem.elapsed)}</div>`
+        : `<div class="hs-note">최고 기록 ${esc(memFmtBest(best))} · 다시 도전해 보세요.</div>`}
+    </div>
+    <div class="session-actions" style="margin-top:12px">
+      <button type="button" class="btn btn-primary" data-action="mem-restart">🔁 다시 도전</button>
+      <button type="button" class="btn btn-ghost" data-action="mem-shuffle">🔀 다시 섞기</button>
+      <button type="button" class="btn btn-navy" data-action="go-explore">🧭 탐험대로</button>
+    </div>
+  </div>`;
+}
+function memVrListHtml(){
+  const list = memMatchedSites();
+  const cards = list.map(s=>`<div class="review-card mem-vr-card" data-id="${s.id}">
+      <span>${eraBadge(s.era)}</span><b>${esc(s.name)}</b>
+      <span class="r-meta">${esc(s.region.split(' (')[0])} · ${esc(s.period)}</span>
+      ${s.vrUrl ? `<a href="${esc(s.vrUrl)}" target="_blank" rel="noopener noreferrer">🌐 360° VR 체험하기 →</a>` : '<span class="r-meta">VR 링크 없음</span>'}
+    </div>`).join('');
+  return `<div class="section-head"><div><h2>방금 맞춘 유적 360° VR 체험</h2><p>짝지은 ${list.length}곳을 VR로 한 번 더 눈에 담아 보세요. 새 창에서 열려요.</p></div></div>
+    <div class="review-grid" id="memVrList">${cards}</div>`;
+}
+function updateMemHud(){
+  const m = document.getElementById('memMatched'); if(m) m.textContent = Object.keys(mem.matched).length;
+  const t = document.getElementById('memTotal'); if(t) t.textContent = mem.pairsTotal;
+  const a = document.getElementById('memAttempts'); if(a) a.textContent = mem.attempts;
+  const tm = document.getElementById('memTime'); if(tm) tm.textContent = fmtTime(mem.phase === 'done' ? mem.elapsed : memElapsedNow());
+  const b = document.getElementById('memBest'); if(b){ const bb = memBest(); b.textContent = bb ? memFmtBest(bb) : '—'; }
+}
+function updateMemTimer(){
+  const tm = document.getElementById('memTime'); if(tm) tm.textContent = fmtTime(memElapsedNow());
+}
+function renderMemory(app){
+  app = app || document.getElementById('app');
+  if(!app) return;
+  if(mem.phase === 'idle' || !mem.cards.length){ startMemoryRound(); return; }
+  if(!MEM_ERAS.includes(mem.era) || memEraLocked(mem.era)) mem.era = '선사';
+  if(!IS_FULL) mem.pairs = Math.max(1, Math.min(FREE_LIMIT, memPool('선사').length));
+  const eraTabs = MEM_ERAS.map(era=>{
+    const meta = memEraMeta(era);
+    const locked = memEraLocked(era);
+    const active = mem.era === era;
+    return `<button type="button" class="mem-era-tab ${active ? 'active' : ''} ${locked ? 'locked' : ''}" data-action="mem-era" data-era="${era}" aria-pressed="${active}">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="mt-txt"><span class="mt-name">${esc(era)}</span><span class="mt-sub">${esc(locked ? '전체판에서 열림' : meta.sub)}</span></span>
+      <span class="${locked ? 'mt-lock' : 'mt-count'}">${locked ? '🔒' : meta.count}</span>
+    </button>`;
+  }).join('');
+  const pairControls = IS_FULL
+    ? `<div class="mem-controls">
+        <span class="mem-ctl-lbl">쌍 수</span>
+        <div class="diff-switch" role="group" aria-label="쌍 수 선택">
+          ${MEM_PAIRS_FULL.map(n=>`<button type="button" class="${mem.pairs === n ? 'on' : ''}" data-action="mem-pairs" data-pairs="${n}" aria-pressed="${mem.pairs === n}">${n}쌍</button>`).join('')}
+        </div>
+        <button type="button" class="btn btn-sm btn-soft mem-shuffle" data-action="mem-shuffle">🔀 다시 섞기</button>
+      </div>`
+    : `<div class="mem-controls">
+        <span class="chip">🎟️ 무료 체험판 · 선사 4쌍</span>
+        <button type="button" class="btn btn-sm btn-soft mem-shuffle" data-action="mem-shuffle">🔀 다시 섞기</button>
+      </div>`;
+  const best = memBest();
+  const matchedCount = Object.keys(mem.matched).length;
+  const done = mem.phase === 'done';
+  const eraLabel = mem.era === '전체 랜덤' ? '전체 랜덤' : mem.era + ' 미술';
+  app.innerHTML = `
+  <section class="hero hero-condensed mem-hero">
+    <div class="hero-kicker">🃏 시대별 메모리 짝 맞추기</div>
+    <h1>유적 사진과 낱말을 짝지어 보세요</h1>
+    <p>카드를 뒤집어 같은 유적의 <b>사진 카드</b>와 <b>낱말 카드</b>를 맞추세요. 짝을 맞출 때마다 40유적 VR 도감에 스탬프가 찍히고, 모든 짝을 맞추면 그 유적들을 360° VR로 바로 체험할 수 있어요.</p>
+  </section>
+  ${demoBanner()}
+  <div class="mem-era-tabs" role="tablist" aria-label="메모리 시대 선택">${eraTabs}</div>
+  ${pairControls}
+  <div class="arcade-hud mem-hud">
+    <div class="hud-group">
+      <span class="hud-pill">🃏 맞춘 짝 <b id="memMatched">${matchedCount}</b>/<b id="memTotal">${mem.pairsTotal}</b></span>
+      <span class="hud-pill">🔁 시도 <b id="memAttempts">${mem.attempts}</b></span>
+      <span class="hud-pill">⏱️ <b id="memTime">${fmtTime(done ? mem.elapsed : memElapsedNow())}</b></span>
+      <span class="hud-pill">🏆 최고 <b id="memBest">${esc(best ? memFmtBest(best) : '—')}</b></span>
+    </div>
+    <span class="hud-pill mem-era-chip" style="background:rgba(217,179,108,.16);border-color:rgba(240,217,168,.4)">${esc(eraLabel)} · ${mem.pairsTotal}쌍</span>
+  </div>
+  ${done ? memResultHtml() : `<div class="section-head" style="margin:16px 0 0"><div><h2 style="font-size:19px">${esc(eraLabel)} ${mem.pairsTotal}쌍 <span style="font-size:13px;color:var(--muted);font-family:var(--sans);font-weight:500">카드 ${mem.cards.length}장</span></h2><p>같은 유적의 사진 카드와 낱말 카드를 차례로 뒤집으세요. 틀리면 잠시 보여 준 뒤 다시 덮여요.</p></div></div>`}
+  <div class="mem-board">
+    <div class="mem-grid" id="memGrid" role="group" aria-label="메모리 카드 ${mem.cards.length}장">${mem.cards.map(memCardHtml).join('')}</div>
+  </div>
+  ${done ? memVrListHtml() : ''}
+  <div id="memToast" class="mem-toast" role="status" aria-live="polite"></div>`;
+  bindMemoryEvents(app);
+  if(done){
+    const rc = document.getElementById('memResult');
+    if(rc && rc.scrollIntoView){ try{ rc.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ rc.scrollIntoView(); } }
+  }
+}
+function bindMemoryEvents(app){
+  const grid = document.getElementById('memGrid');
+  if(grid) grid.addEventListener('click', e=>{
+    const btn = e.target.closest('.mcard'); if(!btn) return;
+    memFlip(Number(btn.dataset.i));
+  });
+  $$('[data-action="mem-era"]', app).forEach(b=>b.addEventListener('click', ()=>memPickEra(b.dataset.era)));
+  $$('[data-action="mem-pairs"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    const n = Number(b.dataset.pairs);
+    if(!MEM_PAIRS_FULL.includes(n) || n === mem.pairs) return;
+    mem.pairs = n; startMemoryRound();
+  }));
+  $$('[data-action="mem-shuffle"], [data-action="mem-restart"]', app).forEach(b=>b.addEventListener('click', ()=>startMemoryRound()));
+  $$('[data-action="go-explore"]', app).forEach(b=>b.addEventListener('click', ()=>setMode('explore')));
+}
+function memShowToast(s){
+  const t = document.getElementById('memToast'); if(!t || !s) return;
+  t.innerHTML = `<span class="mt-ok">✅ ${esc(s.name)} 짝 맞춤!</span>${s.vrUrl ? `<a class="mt-vr" href="${esc(s.vrUrl)}" target="_blank" rel="noopener noreferrer">🌐 ${esc(s.name)} · 360° VR 보기</a>` : ''}`;
+  t.classList.add('show');
+  if(mem.toastTimer) clearTimeout(mem.toastTimer);
+  mem.toastTimer = setTimeout(()=>{ const el = document.getElementById('memToast'); if(el) el.classList.remove('show'); mem.toastTimer = null; }, 5000);
+}
+function memFlip(i){
+  if(mem.phase !== 'playing' || mem.locked) return;
+  const card = mem.cards[i]; if(!card) return;
+  if(mem.matched[card.id] || mem.flipped.includes(i)) return;
+  const cardsEls = $$('#memGrid .mcard');
+  const el = cardsEls[i];
+  if(!mem.startedAt){
+    mem.startedAt = Date.now();
+    if(mem.timerId) clearInterval(mem.timerId);
+    mem.timerId = setInterval(updateMemTimer, 400);
+  }
+  mem.flipped.push(i);
+  if(el){ el.classList.add('flipped'); el.setAttribute('aria-pressed', 'true'); }
+  if(mem.flipped.length < 2) return;
+  const [ia, ib] = mem.flipped;
+  const a = mem.cards[ia], b = mem.cards[ib];
+  mem.attempts++;
+  if(a.id === b.id){
+    // match: photo card ↔ word card of the same site
+    mem.matched[a.id] = true;
+    mem.flipped = [];
+    mem.matchTimers.push(setTimeout(()=>{
+      const els = $$('#memGrid .mcard');
+      [ia, ib].forEach(k=>{ const e = els[k]; if(e){ e.classList.add('matched'); e.setAttribute('aria-label', `메모리 카드 ${k + 1} · 짝 맞춤`); } });
+    }, 380));
+    stampSite(a.id, 'memory');   // shared 40유적 VR 도감 스탬프: absent일 때만 채우고 탐험대·딜레마 기록은 건드리지 않음
+    updateTopProgress();
+    updateMemHud();
+    memShowToast(siteById(a.id));
+    if(Object.keys(mem.matched).length >= mem.pairsTotal){
+      mem.phase = 'done'; mem.endAt = Date.now();
+      mem.matchTimers.push(setTimeout(finishMemory, 620));
+    }
+  } else {
+    mem.locked = true;
+    [ia, ib].forEach(k=>{ const e = cardsEls[k]; if(e) e.classList.add('wrong'); });
+    updateMemHud();
+    mem.flipTimer = setTimeout(()=>{
+      const els = $$('#memGrid .mcard');
+      [ia, ib].forEach(k=>{ const e = els[k]; if(e){ e.classList.remove('flipped', 'wrong'); e.setAttribute('aria-pressed', 'false'); } });
+      mem.flipped = []; mem.locked = false; mem.flipTimer = null;
+    }, 840);
+  }
+}
+function finishMemory(){
+  if(mem.timerId){ clearInterval(mem.timerId); mem.timerId = null; }
+  (mem.matchTimers || []).forEach(t=>clearTimeout(t)); mem.matchTimers = [];
+  mem.elapsed = mem.startedAt ? Math.max(0, Math.floor(((mem.endAt || Date.now()) - mem.startedAt) / 1000)) : 0;
+  mem.stars = memStars(mem.pairsTotal, mem.attempts);
+  const key = memBestKey();
+  const prev = (state.memoryBest || {})[key];
+  const better = !prev || mem.attempts < prev.attempts || (mem.attempts === prev.attempts && mem.elapsed < prev.time);
+  mem.newRecord = !!better;
+  if(better){
+    state.memoryBest = {...(state.memoryBest || {}), [key]: {attempts: mem.attempts, time: mem.elapsed, at: Date.now()}};
+    saveState();
+  }
+  memHideToast();
+  renderMemory();
+}
+
+/* ============================================================
    CODEX MODE
    ============================================================ */
 function renderCodex(app){
@@ -1327,7 +1718,7 @@ function renderCodex(app){
   app.innerHTML = `<section class="hero hero-condensed">
       <div class="hero-kicker">📖 40유적 VR 도감</div>
       <h1>만난 유적은 저절로 도감에 찍힙니다</h1>
-      <p>탐험대·딜레마·아케이드 어느 모드에서 만나든 같은 도감에 스탬프가 쌓여요. 스탬프가 있는 유적을 누르면 요약·핵심 질문·360° VR 링크가 열립니다.</p>
+      <p>탐험대·딜레마·아케이드·메모리 어느 모드에서 만나든 같은 도감에 스탬프가 쌓여요. 스탬프가 있는 유적을 누르면 요약·핵심 질문·360° VR 링크가 열립니다.</p>
     </section>
     ${demoBanner()}
     <div class="codex-progress">
@@ -1385,7 +1776,7 @@ function openCreditsModal(){
   updateTopProgress();
   render();
   // expose read-only debug hook for teachers/tests
-  window.VRGame = { get state(){return state;}, SITES, edition: EDITION, setMode };
+  window.VRGame = { get state(){return state;}, get mem(){return mem;}, SITES, edition: EDITION, setMode };
 })();
 </script>
 </body>
