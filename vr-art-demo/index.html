@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="선사·고대·중세 40유적을 탐험하며 배우는 360° VR 미술사 교육 게임">
-<title>360° VR 미술사 여행 · 40유적 시간 탐험대</title>
+<title>미술 문화유산 VR 어드벤처 · 무료 체험판</title>
 <style>
 :root{
   --cream:#f5eedf; --paper:#fffaf0; --paper2:#fbf4e6; --navy:#16233a; --navy2:#22314f; --navy3:#31456b;
@@ -348,7 +348,7 @@ footer b{color:#5b4d36}
     <div class="brand">
       <div class="brand-seal">360°</div>
       <div class="brand-txt">
-        <div class="brand-title">VR 미술사 여행 · 시간 탐험대</div>
+        <div class="brand-title">미술 문화유산 VR 어드벤처</div>
         <div class="brand-sub" id="brandSub">선사·고대·중세 40유적 교육 게임</div>
       </div>
     </div>
@@ -367,7 +367,7 @@ footer b{color:#5b4d36}
 </main>
 
 <footer>
-  <div><b>360° VR 미술사 여행 · 40유적 시간 탐험대</b> — 박해원 지음 · 아트샘</div>
+  <div><b>미술 문화유산 VR 어드벤처</b> — 박해원 지음 · 아트샘</div>
   <div style="margin-top:4px">수록 원고: 『360° VR TOUR 선사·고대·중세 미술 여행』 · 모든 기록은 이 기기에만 저장됩니다.</div>
   <div id="footEdition" style="margin-top:4px"></div>
 </footer>
@@ -844,7 +844,7 @@ function openCertModal(era){
   const chapter = !!(era && eraTotal(era)>0 && eraStamped(era)===eraTotal(era));
   const name = state.name || '';
   const title = complete ? (IS_FULL?'탐험 완료 인증서':'무료 체험 수료증') : chapter ? `${era} 미술 탐험 인증서` : '탐험 기록 카드';
-  const line = complete ? `위 탐험가는 「360° VR 미술사 여행」 ${IS_FULL?'40유적':'체험 4유적'}을 모두 탐험하고 스탬프를 모았습니다.` : chapter ? `${era} 미술 ${eraTotal(era)}곳을 모두 탐험하고 스탬프를 모았습니다.` : `지금까지 ${n}곳의 유적을 탐험하고 스탬프를 모았습니다.`;
+  const line = complete ? `위 탐험가는 「미술 문화유산 VR 어드벤처」 ${IS_FULL?'40유적':'체험 4유적'}을 모두 탐험하고 스탬프를 모았습니다.` : chapter ? `${era} 미술 ${eraTotal(era)}곳을 모두 탐험하고 스탬프를 모았습니다.` : `지금까지 ${n}곳의 유적을 탐험하고 스탬프를 모았습니다.`;
   modalOpen(`<div class="cert-wrap">
     <div class="cert-card" id="certCard">
       <div class="cert-top">360° VR ART HISTORY JOURNEY</div>
@@ -1311,7 +1311,7 @@ function openCodexDetail(id){
    BOOT
    ============================================================ */
 (function boot(){
-  document.title = IS_FULL ? '360° VR 미술사 여행 · 40유적 시간 탐험대' : '360° VR 미술사 여행 · 무료 체험판';
+  document.title = IS_FULL ? '미술 문화유산 VR 어드벤처' : '미술 문화유산 VR 어드벤처 · 무료 체험판';
   document.getElementById('brandSub').textContent = IS_FULL ? '선사·고대·중세 40유적 교육 게임' : '무료 체험판 · 선사 앞 4곳';
   document.getElementById('footEdition').textContent = IS_FULL ? '전체 40유적 완결판 · 전자책 구매자·수업 패키지용' : '무료 체험판 · 전체 40유적판은 전자책 부록 또는 수업 패키지에서';
   $$('.nav button').forEach(b=>b.addEventListener('click', ()=>{ session=null; setMode(b.dataset.mode); }));
