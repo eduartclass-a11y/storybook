@@ -64,8 +64,8 @@ main{padding:22px 0 60px;position:relative;z-index:1}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,179,108,.28),transparent 70%)}
 .hero::before{content:"360°";position:absolute;right:18px;bottom:-22px;font-family:var(--serif);font-size:130px;font-weight:800;color:rgba(217,179,108,.10);letter-spacing:-.04em}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:#e6c47a;border:1px solid rgba(230,196,122,.45);padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.22}
-.hero p{margin:0;max-width:700px;color:#e6dcc6;font-size:15.5px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.22;max-width:780px}
+.hero p{margin:0;max-width:780px;color:#e6dcc6;font-size:15.5px}
 .hero .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hero .hero-meta span{font-size:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
 .hero-condensed{padding:24px 26px}
@@ -743,8 +743,8 @@ function renderExplore(app){
   app.innerHTML = `
   <section class="hero">
     <div class="hero-kicker">🧭 40유적 시간 탐험대</div>
-    <h1>선사에서 중세까지, 40곳의 유적을<br>한 칸씩 탐험하세요</h1>
-    <p>유적의 발견 이야기와 핵심 질문을 읽고, 퀴즈를 풀고, 보존 딜레마를 선택하면 스탬프가 찍힙니다. 스탬프를 모으면 360° VR 체험과 탐험 완료 인증서가 열려요.</p>
+    <h1>선사에서 중세까지<br>40곳의 유적을 한 칸씩 탐험하세요</h1>
+    <p>유적의 발견 이야기와 핵심 질문을 읽고, 퀴즈를 풀고, 보존 딜레마를 선택하면 스탬프가 찍힙니다.<br>스탬프를 모으면 360° VR 체험과 탐험 완료 인증서가 열려요.</p>
     <div class="hero-meta">
       <span>🏛️ 선사 12 · 고대 12 · 중세 16</span><span>🎯 퀴즈 기본·심화</span><span>⚖️ 정답 없는 보존 딜레마</span><span>📖 기록은 자동 저장</span>
     </div>
