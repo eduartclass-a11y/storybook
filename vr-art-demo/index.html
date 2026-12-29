@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="선사·고대·중세 40유적을 탐험하며 배우는 360° VR 미술사 교육 게임">
+<title>360° VR 미술사 여행 · 40유적 시간 탐험대</title>
+<style>
+:root{
+  --cream:#f5eedf; --paper:#fffaf0; --paper2:#fbf4e6; --navy:#16233a; --navy2:#22314f; --navy3:#31456b;
+  --gold:#b8893b; --gold2:#d9b36c; --gold3:#f0d9a8; --ink:#2b2418; --muted:#6e6352; --line:#e2d5ba;
+  --pre:#b0522c; --pre-bg:#f8e4d6; --pre-soft:#f3d3be;
+  --anc:#236b7a; --anc-bg:#dceceb; --anc-soft:#bfdedd;
+  --med:#7a2145; --med-bg:#f0dde4; --med-soft:#e2c1cf; --med-indigo:#2d347a;
+  --ok:#2e7d4f; --bad:#b23a2e; --shadow:0 10px 30px rgba(22,35,58,.14); --shadow2:0 4px 14px rgba(22,35,58,.10);
+  --radius:18px; --touch:48px;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --serif:"Noto Serif CJK KR","Nanum Myeongjo","Linux Libertine","Charter",Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:
+  radial-gradient(circle at 12% 8%, rgba(184,137,59,.13), transparent 32%),
+  radial-gradient(circle at 88% 0%, rgba(35,107,122,.10), transparent 30%),
+  var(--cream);line-height:1.6;font-size:16px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:repeating-linear-gradient(0deg, rgba(120,95,55,.035) 0 1px, transparent 1px 28px);}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4,.serif{font-family:var(--serif);letter-spacing:-.01em}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#16233a 0%,#1c2b47 100%);color:#f8f1e2;box-shadow:0 4px 18px rgba(10,18,32,.28);border-bottom:2px solid var(--gold)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.brand-seal{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfb2,#b8893b);color:#16233a;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:14px;box-shadow:inset 0 0 0 2px rgba(22,35,58,.35);flex:none}
+.brand-txt{min-width:0}
+.brand-title{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11.5px;color:#d9c9a6;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{min-height:44px;padding:8px 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#e9e0cc;display:flex;align-items:center;gap:6px;border:1px solid transparent;transition:.18s}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button.active{background:linear-gradient(180deg,#d9b36c,#b8893b);color:#16233a;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.top-progress{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#f0dfb8;background:rgba(255,255,255,.08);border:1px solid rgba(240,217,168,.3);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.top-progress b{color:#ffe7b0;font-size:15px}
+@media(max-width:760px){
+  .topbar-in{padding:8px 12px;gap:8px}
+  .brand{flex:1 1 0;min-width:0}
+  .brand-seal{width:34px;height:34px;font-size:12px}
+  .brand-title{font-size:15px}
+  .nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .nav button{justify-content:center;padding:6px 4px;font-size:12.5px;gap:3px;min-height:44px}
+  .top-progress{margin-left:auto;font-size:12px;padding:5px 10px}
+}
+
+/* ---------- shared ---------- */
+main{padding:22px 0 60px;position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,#1d2d4b 0%,#16233a 60%,#253a5e 100%);color:#fbf4e4;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(217,179,108,.35)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,179,108,.28),transparent 70%)}
+.hero::before{content:"360°";position:absolute;right:18px;bottom:-22px;font-family:var(--serif);font-size:130px;font-weight:800;color:rgba(217,179,108,.10);letter-spacing:-.04em}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:#e6c47a;border:1px solid rgba(230,196,122,.45);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.22}
+.hero p{margin:0;max-width:700px;color:#e6dcc6;font-size:15.5px}
+.hero .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .hero-meta span{font-size:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.hero-condensed{padding:24px 26px}
+.hero-condensed h1{font-size:clamp(22px,3.2vw,30px)}
+.hero-condensed::before{font-size:96px;bottom:-26px}
+
+.demo-banner{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#fff3d6,#fde9c2);border:1.5px solid #e0bd77;color:#5e4315;border-radius:16px;padding:13px 16px;margin:16px 0 0;font-size:14.5px;box-shadow:var(--shadow2)}
+.demo-banner .ico{font-size:20px;line-height:1.3}
+.demo-banner b{color:#4a3208}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow2)}
+.pad{padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:var(--touch);padding:10px 18px;border-radius:14px;font-weight:700;font-size:15px;transition:.16s;border:1.5px solid transparent;text-decoration:none;line-height:1.25}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(180deg,#d9b36c,#b8893b);color:#1a2233;box-shadow:0 4px 12px rgba(184,137,59,.35)}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-navy{background:var(--navy2);color:#fdf6e6;box-shadow:0 4px 12px rgba(22,35,58,.25)}
+.btn-navy:hover{background:var(--navy3)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:#f1e7d2}
+.btn-soft{background:#efe4cd;color:#4a3b20}
+.btn-sm{min-height:40px;padding:7px 12px;font-size:13.5px;border-radius:11px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.btn-danger{background:#f6ded8;color:#8d2c1f;border-color:#e4b8ad}
+
+.era-badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.era-pre{background:var(--pre-bg);color:var(--pre);border:1px solid #dfb094}
+.era-anc{background:var(--anc-bg);color:var(--anc);border:1px solid #a6cfcd}
+.era-med{background:var(--med-bg);color:var(--med);border:1px solid #d5a9bb}
+.era-pre.solid{background:var(--pre);color:#fff7ee;border:none}
+.era-anc.solid{background:var(--anc);color:#f2fbfa;border:none}
+.era-med.solid{background:linear-gradient(90deg,var(--med),var(--med-indigo));color:#fdf0f4;border:none}
+
+/* ---------- explore ---------- */
+.explore-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.era-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.era-tab{flex:1 1 180px;min-height:64px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);padding:10px 14px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow2);transition:.16s}
+.era-tab .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.era-tab[data-era="선사"] .dot{background:var(--pre)} .era-tab[data-era="고대"] .dot{background:var(--anc)} .era-tab[data-era="중세"] .dot{background:var(--med)}
+.era-tab .t-name{font-weight:800;font-size:16px;display:block;line-height:1.25}
+.era-tab .t-sub{font-size:12px;color:var(--muted);display:block}
+.era-tab .t-count{margin-left:auto;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold);white-space:nowrap}
+.era-tab.active{background:var(--navy2);color:#fff;border-color:var(--gold);}
+.era-tab.active .t-sub{color:#d8caab} .era-tab.active .t-count{color:#f0d9a8}
+
+.site-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.site-card{position:relative;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:7px;min-height:150px;transition:.16s;overflow:hidden}
+.site-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--era-c,#b8893b)}
+.site-card[data-era="선사"]{--era-c:var(--pre)} .site-card[data-era="고대"]{--era-c:var(--anc)} .site-card[data-era="중세"]{--era-c:linear-gradient(180deg,var(--med),var(--med-indigo))}
+.site-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(22,35,58,.14);border-color:#d4bd8c}
+.site-card .num{font-family:var(--serif);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+.site-card h3{margin:0;font-size:18px;line-height:1.28}
+.site-card .sub{font-size:12.8px;color:var(--muted);line-height:1.4}
+.site-card .meta{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.site-card .stamp-mark{font-size:12px;font-weight:700;color:#8a6a28;background:#f6e8c8;border:1px solid #e0c88f;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.site-card.stamped{border-color:#d9b36c;background:linear-gradient(180deg,#fffaf0,#fdf3dc)}
+.site-card.stamped::after{content:"🏅";position:absolute;right:12px;top:10px;font-size:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+.site-card.locked{background:#efe8d9;border-style:dashed;color:#8d806c}
+.site-card.locked h3{color:#7c705c}
+.site-card.locked::after{content:"🔒";position:absolute;right:12px;top:12px;font-size:19px;opacity:.75}
+.site-card.locked .num{color:#9a8b70}
+
+.teacher-box{margin-top:22px;background:linear-gradient(180deg,#fffaf0,#f7efdd);border:1px dashed #cdb47e;border-radius:18px;padding:16px 18px}
+.teacher-box h3{margin:0 0 4px;font-size:16px}
+.teacher-box p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.teacher-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- modal ---------- */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(16,24,40,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:20px 14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-dialog{position:relative;width:100%;max-width:780px;background:var(--paper);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.4);border:1px solid #e3d3b0;margin:auto;animation:pop .18s ease-out}
+.modal-dialog.narrow{max-width:520px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:10px;right:10px;margin:0;width:44px;height:44px;border-radius:50%;background:#f1e7d2;color:#4a3b20;font-size:20px;display:grid;place-items:center;z-index:5;border:1px solid var(--line)}
+.modal-close:hover{background:#e6d8b8}
+.modal-body{padding:8px 24px 26px}
+@media(max-width:600px){.modal-body{padding:4px 16px 22px}.modal-overlay{padding:8px 6px}}
+
+.session-head{display:flex;gap:12px;align-items:flex-start;padding-right:40px;flex-wrap:wrap}
+.session-num{font-family:var(--serif);font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+.session-title{margin:2px 0 2px;font-size:clamp(22px,3.4vw,30px);line-height:1.22}
+.session-sub{color:var(--muted);font-size:14.5px;margin:0}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{font-size:12.5px;background:#f3ead8;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#5b4d36;display:inline-flex;gap:5px;align-items:center}
+.discovery{margin-top:16px;background:linear-gradient(135deg,#fdf6e7,#f6ebd2);border:1px solid #e4d0a4;border-radius:16px;padding:14px 16px}
+.discovery .lbl{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em;margin-bottom:3px}
+.discovery p{margin:0;font-size:15px}
+.keyq{margin-top:12px;border-left:4px solid var(--gold);padding:8px 14px;background:#fff7e6;border-radius:0 12px 12px 0;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.45}
+.blocks{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.block{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fffdf8}
+.block.locked-block{background:#f5eee0;color:#8a7d68;text-align:center;border-style:dashed;padding:18px}
+.block h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step-pill{font-size:11.5px;background:var(--navy2);color:#f7e9c8;border-radius:999px;padding:2px 9px;font-weight:700;letter-spacing:.03em}
+.diff-switch{display:inline-flex;background:#efe5d0;border-radius:999px;padding:3px;border:1px solid var(--line);margin-left:auto}
+.diff-switch button{min-height:36px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#6e6352}
+.diff-switch button.on{background:var(--navy2);color:#fff}
+.q-text{font-weight:700;font-size:16.5px;margin:4px 0 12px;line-height:1.5}
+.choices{display:grid;gap:9px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:var(--touch);padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:15px;line-height:1.45;transition:.14s}
+.choice:hover{border-color:#d4bd8c;background:#fffaf0}
+.choice .mark{flex:none;width:26px;height:26px;border-radius:50%;background:#f1e7d2;color:#5e4a22;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
+.choice.correct{border-color:#6db58a;background:#e9f7ee}
+.choice.correct .mark{background:var(--ok);color:#fff}
+.choice.wrong{border-color:#e0a39a;background:#fbeae7}
+.choice.wrong .mark{background:var(--bad);color:#fff}
+.feedback{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px}
+.feedback.ok{background:#e9f7ee;border:1px solid #b4dfc4;color:#1e5a37}
+.feedback.bad{background:#fbeae7;border:1px solid #efc0b7;color:#8d2c1f}
+
+.clues{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 14px}
+@media(max-width:600px){.clues{grid-template-columns:1fr}}
+.clue{min-height:88px;border-radius:13px;border:1.5px dashed #cdb47e;background:linear-gradient(135deg,#f7eedb,#f0e2c4);padding:10px 12px;text-align:left;font-size:13.5px;line-height:1.45;display:flex;flex-direction:column;gap:4px;color:#6e5a32}
+.clue .clue-n{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--gold)}
+.clue.open{border-style:solid;background:#fffdf8;color:var(--ink);cursor:default}
+.clue:hover:not(.open){border-color:var(--gold);transform:translateY(-1px)}
+.options{display:grid;gap:10px}
+.option{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:#fff;transition:.14s;min-height:var(--touch)}
+.option:hover:not([disabled]){border-color:var(--gold);background:#fffaf0}
+.option .opt-lbl{font-weight:700;font-size:15px;line-height:1.45}
+.option .opt-hint{font-size:12.5px;color:var(--muted)}
+.option.chosen{border-color:var(--navy2);background:#f3f6fb;box-shadow:inset 0 0 0 1px var(--navy2)}
+.option[disabled]{opacity:.75}
+
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:600px){.gauges{grid-template-columns:1fr}}
+.gauge{background:#fbf5e8;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.gauge-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#5b4d36;margin-bottom:6px}
+.gauge-head b{font-family:var(--serif);font-size:15px;color:var(--navy2)}
+.gauge-track{height:11px;background:#e9dcc2;border-radius:999px;overflow:hidden}
+.gauge-fill{height:100%;width:0%;border-radius:999px;transition:width .75s cubic-bezier(.2,.7,.2,1)}
+.gauge-fill.preservation{background:linear-gradient(90deg,#2e7d4f,#5cb378)}
+.gauge-fill.public{background:linear-gradient(90deg,#b8893b,#e6c47a)}
+.gauge-fill.authenticity{background:linear-gradient(90deg,#7a2145,#2d347a)}
+.delta-chip{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:4px}
+.delta-chip.plus{background:#e2f3e8;color:#1e6a40}
+.delta-chip.minus{background:#f8e0dc;color:#9c3124}
+
+.outcome{margin-top:12px;background:#f8f1e0;border:1px solid #e4d0a4;border-radius:13px;padding:12px 14px;font-size:14.5px}
+.outcome .lbl{font-weight:800;font-size:12px;color:var(--gold);letter-spacing:.07em}
+.compare{margin-top:8px;background:#eef4f8;border:1px solid #c3d6e4;border-radius:13px;padding:12px 14px;font-size:14px;color:#233b55}
+.compare .lbl{font-weight:800;font-size:12px;color:#3a6386;letter-spacing:.07em}
+.stamp-banner{margin-top:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#fff3cf,#fbe5b1);border:1.5px solid #dcb768;border-radius:16px;padding:13px 15px}
+.stamp-banner .big{font-size:34px;line-height:1}
+.stamp-banner b{display:block;font-family:var(--serif);font-size:17px}
+.stamp-banner span{font-size:13px;color:#6a5220}
+.session-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.session-actions .btn{flex:1 1 auto}
+
+/* ---------- certificate ---------- */
+.cert-wrap{text-align:center;padding:6px 4px}
+.cert-card{position:relative;background:
+  radial-gradient(circle at top left, rgba(184,137,59,.12), transparent 40%),
+  radial-gradient(circle at bottom right, rgba(45,52,122,.08), transparent 40%), #fffaf0;
+  border:3px double #b8893b;border-radius:20px;padding:30px 24px 26px;margin:6px auto 14px;max-width:640px;box-shadow:0 10px 28px rgba(80,55,15,.15);overflow:hidden}
+.cert-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,137,59,.45);border-radius:13px;pointer-events:none}
+.cert-top{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:800}
+.cert-card h2{font-size:clamp(24px,4.6vw,32px);margin:8px 0 4px;color:var(--navy)}
+.cert-name{font-family:var(--serif);font-size:clamp(24px,4.5vw,34px);font-weight:700;color:var(--navy);border-bottom:2px solid #d9b36c;display:inline-block;padding:0 14px 4px;margin:12px 0 8px;min-width:130px}
+.cert-line{font-size:14.5px;color:#5b4d36;margin:6px 0}
+.cert-counts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cert-counts span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fbf4e6}
+.cert-date{font-size:13px;color:var(--muted);margin-top:10px}
+.cert-seal{position:absolute;right:16px;bottom:14px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfb2,#b8893b);border:2px solid #8d6524;color:#16233a;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:12px;line-height:1.1;transform:rotate(-9deg);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.cert-name-input{display:flex;gap:8px;max-width:420px;margin:4px auto 10px}
+.cert-name-input input{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:8px 12px;font-size:15px;font-family:inherit;background:#fff}
+.cert-name-input input:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+
+/* ---------- dilemma mode ---------- */
+.dilemma-start{display:grid;gap:18px}
+.dilemma-hero{background:linear-gradient(135deg,#3b1d3f,#1c2444 60%,#233a5a);color:#fbeee2;border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid rgba(217,179,108,.3)}
+.dilemma-hero::after{content:"⚖";position:absolute;right:20px;bottom:-24px;font-size:140px;opacity:.08}
+.dilemma-hero h1{margin:0 0 8px;font-size:clamp(24px,3.6vw,34px)}
+.dilemma-hero p{margin:0;color:#e4d6c8;max-width:680px;font-size:15px}
+.dilemma-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dilemma-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}
+.dcard{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:4px;min-height:92px;transition:.15s}
+.dcard:hover{transform:translateY(-2px);border-color:#d4bd8c}
+.dcard .d-title{font-weight:800;font-size:15px;line-height:1.35}
+.dcard .d-site{font-size:12px;color:var(--muted)}
+.round-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.round-chip{font-size:12.5px;font-weight:800;color:#5b4d36;background:#f3ead8;border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.dilemma-title{font-family:var(--serif);font-size:clamp(21px,3.2vw,28px);margin:10px 0 6px;line-height:1.3}
+.situation{font-size:15.5px;background:#fbf5e8;border:1px solid #e4d0a4;border-radius:14px;padding:13px 15px;margin:8px 0 4px}
+.report-type{background:linear-gradient(135deg,#1d2d4b,#2b3f63);color:#fbf4e4;border-radius:18px;padding:20px;text-align:center;margin:14px 0;border:1px solid var(--gold)}
+.report-type .t-kicker{font-size:12px;letter-spacing:.16em;color:#e6c47a;font-weight:800}
+.report-type h2{margin:6px 0 4px;font-size:clamp(24px,4vw,32px)}
+.report-type p{margin:0;color:#dfd3bd;font-size:14px}
+.log-list{display:grid;gap:8px;margin-top:8px}
+.log-item{font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fffdf8}
+.log-item b{font-size:14px}
+
+/* ---------- arcade ---------- */
+.arcade-hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--navy);color:#fbf4e4;border-radius:18px;padding:12px 16px;box-shadow:var(--shadow2);border-bottom:2px solid var(--gold)}
+.hud-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hud-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.hud-pill b{color:#ffe4a8;font-size:15px}
+.time-bar{height:7px;border-radius:999px;background:#e9dcc2;overflow:hidden;margin-top:10px}
+.time-bar>div{height:100%;background:linear-gradient(90deg,#b8893b,#e6c47a);width:100%;transition:width 1s linear}
+.arcade-stage{margin-top:14px}
+.arcade-prompt{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+.arcade-q{font-family:var(--serif);font-size:clamp(20px,3.2vw,27px);margin:2px 0 12px;line-height:1.32}
+.clue-box{background:#fbf5e8;border:1px solid #e4d0a4;border-radius:14px;padding:13px 15px;margin-bottom:12px;font-size:15.5px}
+.clue-box .clue-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.era-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.era-btn{min-height:86px;border-radius:16px;border:2px solid transparent;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;box-shadow:var(--shadow2);transition:.14s}
+.era-btn small{font-size:11.5px;font-weight:600;opacity:.9}
+.era-btn[data-era="선사"]{background:linear-gradient(160deg,#c9663c,#9c4423)}
+.era-btn[data-era="고대"]{background:linear-gradient(160deg,#2b7d8c,#1a5663)}
+.era-btn[data-era="중세"]{background:linear-gradient(160deg,#8a2a50,#2d347a)}
+.era-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.06)}
+.era-btn.correct-ans{outline:4px solid #7bd39b}
+.era-btn.wrong-ans{outline:4px solid #f08b7e;opacity:.8}
+.sort-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.sort-slot{min-height:58px;border-radius:13px;border:1.5px dashed #cdb47e;background:#fbf5e8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-size:12.5px;text-align:center;color:#8a7a5c;position:relative;gap:2px}
+.sort-slot .slot-n{font-family:var(--serif);font-weight:800;color:var(--gold);font-size:12px}
+.sort-slot.filled{border-style:solid;background:#fff;color:var(--ink);font-weight:700}
+.sort-slot .x{position:absolute;top:4px;right:6px;font-size:11px;color:#a08a62}
+.sort-pool{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.sort-card{min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:9px 12px;text-align:left;font-weight:700;font-size:14.5px;line-height:1.35;display:flex;flex-direction:column;gap:2px;transition:.14s}
+.sort-card small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.sort-card:hover:not([disabled]){border-color:var(--gold);background:#fffaf0}
+.sort-card.used{opacity:.28;pointer-events:none}
+.sort-card.correct-ans{border-color:#6db58a;background:#e9f7ee}
+.sort-card.wrong-ans{border-color:#e0a39a;background:#fbeae7}
+@media(max-width:600px){.sort-slots{grid-template-columns:repeat(2,1fr)}}
+.arcade-feedback{margin-top:12px;border-radius:13px;padding:11px 14px;font-weight:700;font-size:15px}
+.arcade-feedback.ok{background:#e9f7ee;border:1px solid #b4dfc4;color:#1e5a37}
+.arcade-feedback.bad{background:#fbeae7;border:1px solid #efc0b7;color:#8d2c1f}
+.result-score{text-align:center;padding:18px 10px 4px}
+.result-score .big{font-family:var(--serif);font-size:52px;font-weight:800;color:var(--navy);line-height:1.1}
+.result-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.result-stats span{font-size:13px;background:#f3ead8;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.review-card{border:1px solid var(--line);background:#fffdf8;border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card b{font-size:15px}
+.review-card .r-meta{font-size:12px;color:var(--muted)}
+.review-card a{font-size:13px;color:#1d5c6b;font-weight:700;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+.hs-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* ---------- codex ---------- */
+.codex-progress{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow2);margin-top:14px}
+.codex-progress .cp-txt{font-weight:700}
+.codex-progress .bar{flex:1 1 200px;height:10px;border-radius:999px;background:#e9dcc2;overflow:hidden}
+.codex-progress .bar>div{height:100%;background:linear-gradient(90deg,#b8893b,#e6c47a);width:0;border-radius:999px;transition:width .6s}
+.codex-era{margin-top:22px}
+.codex-era h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.codex-tile{position:relative;text-align:left;min-height:112px;border-radius:15px;border:1.5px solid var(--line);background:var(--paper);padding:11px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow2);transition:.15s;overflow:hidden}
+.codex-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--era-c,#b8893b)}
+.codex-tile[data-era="선사"]{--era-c:var(--pre)} .codex-tile[data-era="고대"]{--era-c:var(--anc)} .codex-tile[data-era="중세"]{--era-c:linear-gradient(180deg,var(--med),var(--med-indigo))}
+.codex-tile:hover{transform:translateY(-2px);border-color:#d4bd8c}
+.codex-tile .c-num{font-family:var(--serif);font-size:11px;color:var(--gold);font-weight:800}
+.codex-tile .c-name{font-weight:800;font-size:14.5px;line-height:1.3}
+.codex-tile.stamped{background:linear-gradient(180deg,#fffaf0,#fbf0d6);border-color:#d9b36c}
+.codex-tile.stamped::after{content:"🏅";position:absolute;right:8px;top:7px;font-size:17px}
+.codex-tile.locked{background:#efe8d9;border-style:dashed;color:#8d806c}
+.codex-tile.locked .c-name{color:#7c705c}
+.codex-tile.locked::after{content:"🔒";position:absolute;right:8px;top:8px;font-size:15px;opacity:.7}
+.codex-detail-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-right:40px}
+
+/* ---------- toast / footer ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:200;background:#16233a;color:#fdf4e0;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;border:1px solid rgba(217,179,108,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);padding:22px 18px 34px;text-align:center;color:var(--muted);font-size:12.5px;position:relative;z-index:1}
+footer b{color:#5b4d36}
+.hidden{display:none !important}
+
+@media print{
+  body.printing-cert{background:#fff}
+  body.printing-cert > header, body.printing-cert > main, body.printing-cert > footer, body.printing-cert #toast{display:none !important}
+  body.printing-cert .modal-overlay{position:static;background:#fff;padding:0;overflow:visible}
+  body.printing-cert .modal-dialog{box-shadow:none;max-width:none}
+  body.printing-cert .modal-close, body.printing-cert .no-print{display:none !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-seal">360°</div>
+      <div class="brand-txt">
+        <div class="brand-title">VR 미술사 여행 · 시간 탐험대</div>
+        <div class="brand-sub" id="brandSub">선사·고대·중세 40유적 교육 게임</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="게임 모드">
+      <button data-mode="explore">🧭 탐험대</button>
+      <button data-mode="dilemma">🔍 딜레마</button>
+      <button data-mode="arcade">⚡ 아케이드</button>
+      <button data-mode="codex">📖 VR 도감</button>
+    </nav>
+    <div class="top-progress" title="모은 스탬프">🏅 <b id="stampTotal">0</b><span>/ <span id="stampMax">40</span></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="app" aria-live="polite"></div>
+</main>
+
+<footer>
+  <div><b>360° VR 미술사 여행 · 40유적 시간 탐험대</b> — 박해원 지음 · 아트샘</div>
+  <div style="margin-top:4px">수록 원고: 『360° VR TOUR 선사·고대·중세 미술 여행』 · 모든 기록은 이 기기에만 저장됩니다.</div>
+  <div id="footEdition" style="margin-top:4px"></div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   DATA (generated from 원고 — do not edit the HTML by hand)
+   ============================================================ */
+const EDITION = "demo";                 // 'full' | 'demo'
+const SITES = [{"id":"pre-01","era":"선사","eraOrder":1,"name":"라스코 동굴","subtitle":"인류 최초의 미술관","region":"프랑스 도르도뉴주 몽티냐크","period":"약 17,000년 전 (구석기시대 후기)","yearNum":-17000,"discovery":"1940년 9월 12일, 개 로보를 찾던 네 소년이 몽티냐크 숲속의 좁은 구멍을 파고 들어가, 손전등 불빛에 드러난 천장과 벽면 가득한 들소·말·사슴의 행렬을 발견했다.","keyQuestion":"라스코 동굴의 화가는 무엇을 꿈꾸며 이 벽화를 그렸을까?","quiz":{"question":"라스코 동굴 벽화는 언제 그려졌을까요?","choices":["약 17,000년 전 구석기시대 후기","약 4,000년 전 청동기시대","약 1,700년 전 로마 시대","약 170년 전 근대"],"answerIndex":0,"explanation":"라스코 동굴벽화는 약 17,000년 전 구석기시대 후기 크로마뇽인 예술가들의 작품입니다.","difficulty":"basic"},"quizHard":{"question":"라스코 동굴이 1963년 일반인의 출입이 금지된 직접적인 까닭은?","choices":["관광객의 호흡에 든 이산화탄소와 수분이 벽화를 손상시켜서","전쟁으로 동굴 입구가 무너져서","도굴꾼이 그림을 떼어 가서","조명이 없어 그림이 보이지 않아서"],"answerIndex":0,"explanation":"발견 20여 년 만에 관광객의 호흡에 포함된 이산화탄소와 수분이 벽화를 손상시켜 1963년 출입이 금지되었고, 1983년 복제 동굴 '라스코 2'가 개관했습니다.","difficulty":"hard"},"dilemma":{"title":"닫힌 동굴, 열린 질문","situation":"발견 20여 년 만에 관광객의 호흡이 벽화를 상하게 했다. 1963년 원본 출입이 금지되었고, 1983년에는 원본과 200미터 떨어진 곳에 원본의 90%를 재현한 '라스코 2'가 문을 열었다. 당신은 어떻게 하겠는가?","clues":["관광객의 호흡에 든 이산화탄소와 수분이 벽화를 손상시켰다","원본과 200m 떨어진 '라스코 2'(1983), 최신 기술의 '라스코 4'(2016)가 개관했다","국제 문화유산 원칙은 복원·복제한 부분을 원본과 구분할 수 있게 하라고 권한다"],"options":[{"label":"원본 출입을 계속 막고, 복제 동굴로 모두에게 보여준다","delta":{"preservation":15,"public":8,"authenticity":-5},"outcome":"벽화는 지켜지고, 관람객은 복제 동굴에서 원본의 감동을 맛본다. 진본을 직접 본 사람은 없다.","compare":"실제 선택과 닮음: 1963년 폐쇄 후 라스코 2(1983)·라스코 4(2016)로 공개했다."},{"label":"기술로 습도를 잡으며 소수만 원본에 들인다","delta":{"preservation":5,"public":12,"authenticity":12},"outcome":"소수는 진본을 만나지만, 관리 부담과 재손상 위험이 남는다.","compare":"알타미라가 주 5명 제한을 시도했다가 변색·곰팡이로 다시 닫은 길과 닮았다."},{"label":"원본을 완전 개방해 누구나 보게 한다","delta":{"preservation":-25,"public":18,"authenticity":-8},"outcome":"경제·교육 효과는 크지만 벽화가 빠르게 손상된다.","compare":"1955~1963년 대규모 관광 뒤 벽화가 위험에 처해 결국 폐쇄되었다."}]},"vrUrl":"https://goo.gl/maps/SHXHFoDrcKwYBhDW8","vrLabel":"라스코 동굴 360° VR 체험"},{"id":"pre-02","era":"선사","eraOrder":2,"name":"알타미라 동굴","subtitle":"선사시대의 시스티나 성당","region":"스페인 칸타브리아주 산틸라나 델 마르","period":"약 14,000~36,000년 전 (구석기시대 후기)","yearNum":-15000,"discovery":"1879년, 고고학을 취미로 하던 마르셀리노 산스 데 사우톨라가 9살 딸 마리아와 동굴에 들어갔을 때 마리아가 “아빠, 소들이 있어요!”라고 외쳤다. 천장 가득한 붉은 들소 떼가 드러났다.","keyQuestion":"알타미라의 예술가들은 왜 하필 천장에 그림을 그렸을까?","quiz":{"question":"알타미라가 '선사시대의 시스티나 성당'이라 불리는 까닭은?","choices":["천장 가득히 다색 들소들이 그려져 있어서","거대한 대리석 기둥이 서 있어서","황금 모자이크로 덮여 있어서","청동 조각상이 늘어서 있어서"],"answerIndex":0,"explanation":"천장 전체에 붉은 황토와 검은 망간으로 그린 들소 떼가 있어, 미켈란젤로의 시스티나 성당 천장화에 비유됩니다.","difficulty":"basic"},"quizHard":{"question":"알타미라 원본 동굴을 대신해 박물관에 원본과 99% 같게 만든 재현 동굴의 이름은?","choices":["네오쿠에바(신동굴)","라스코 2","알타미라 홀","카스티요 동굴"],"answerIndex":0,"explanation":"2001년 개관한 '네오쿠에바(Neocueva)'는 3D 스캐닝과 디지털 프린팅으로 원본의 온도·습도·냄새까지 재현했습니다.","difficulty":"hard"},"dilemma":{"title":"닫힌 천장, 다시 핀 곰팡이","situation":"1977년부터 2001년까지 일반인 출입이 금지되었다. 2002년부터 주 5명씩 제한 입장을 허용했지만 변색과 곰팡이가 다시 생겨 2010년 이후 재차 출입이 금지되었다. 원본 대신 '네오쿠에바'가 문을 열었다.","clues":["1977~2001년 일반인 출입을 완전히 금지했다","2002년 주 5명 제한 입장 뒤 변색과 곰팡이가 다시 생겨 2010년 이후 재금지","3D 스캐닝과 디지털 프린팅으로 원본과 99% 같게 재현한 '네오쿠에바'"],"options":[{"label":"원본은 계속 닫고, 99% 복제 동굴로 모두에게 연다","delta":{"preservation":15,"public":15,"authenticity":-5},"outcome":"원본은 안전하고, 아이부터 어른까지 누구나 천장화를 만난다.","compare":"실제 선택: 2001년 네오쿠에바 개관, 2010년 이후 원본 재폐쇄."},{"label":"주 5명씩 원본 관람을 다시 허용한다","delta":{"preservation":2,"public":5,"authenticity":12},"outcome":"소수는 진본을 보지만, 곰팡이와 변색이 재발할 위험이 크다.","compare":"실제로 2002년 시도되었다가 변색·곰팡이로 중단되었다."},{"label":"원본은 VR·디지털로만 공개하고 현장은 연구용으로 둔다","delta":{"preservation":18,"public":8,"authenticity":4},"outcome":"연구 가치는 지키고 대중 접근은 화면으로 해결한다.","compare":"사우톨라의 딸 마리아가 본 천장을 오늘은 VR로 마주하는 셈이다."}]},"vrUrl":"https://goo.gl/maps/TbLbGTSMaR2wrCXL8","vrLabel":"알타미라 동굴 360° VR 체험"},{"id":"pre-03","era":"선사","eraOrder":3,"name":"마구라 동굴","subtitle":"박쥐 똥으로 그린 원시 예술의 보고","region":"불가리아 비딘주 라비샤","period":"약 8,000~5,000년 전 (신석기~청동기 초기)","yearNum":-6500,"discovery":"고고학 조사를 통해 확인된 동굴로, 박쥐 배설물(구아노)을 안료로 삼아 벽면에 그린 8,000~5,000년 전 그림들이 남아 있다.","keyQuestion":"문화재 보존과 접근성 사이에서 우리는 무엇을 선택해야 할까?","quiz":{"question":"마구라 동굴 벽화의 독특한 재료는 무엇일까요?","choices":["박쥐 배설물(구아노)을 물감으로 사용","금가루를 풀에 개어 사용","대리석을 갈아 부조로 새김","유리 조각을 붙인 모자이크"],"answerIndex":0,"explanation":"박쥐 배설물이 진한 갈색으로 변하며 석회암 벽에 잘 달라붙어, 오래 남는 천연 안료가 되었습니다.","difficulty":"basic"},"quizHard":{"question":"마구라 동굴 벽화가 그려진 시기는?","choices":["약 8,000~5,000년 전(신석기~청동기 초기)","약 17,000년 전(구석기 후기)","약 3,600년 전(청동기 중기)","기원전 575년경(신바빌로니아)"],"answerIndex":0,"explanation":"여러 세대가 같은 공간에 그림을 이어 그려, 그린 시기가 8,000~5,000년 전에 걸쳐 있습니다.","difficulty":"hard"},"dilemma":{"title":"관광객의 숨결이 지운 그림","situation":"관광객의 호흡과 체온, 외부 공기 유입으로 수천 년간 보존되어 온 벽화가 빠르게 훼손되고 있다. 일부 여행 후기에는 벽화를 제대로 볼 수 없다는 말도 나온다. 당신은?","clues":["관광객의 호흡과 체온, 외부 공기로 그림이 빠르게 훼손된다","디지털 카메라로 촬영한 이미지로 가상 갤러리 구축이 추진되고 있다","라스코처럼 완전히 닫고 복제품을 만들 수도, 기술로 원본을 지키며 관람할 수도 있다"],"options":[{"label":"출입을 제한하고, 디지털 가상 갤러리로 대신 보여준다","delta":{"preservation":15,"public":10,"authenticity":0},"outcome":"원본의 손상이 멈추고, 온라인에서 누구나 벽화를 본다.","compare":"마구라 동굴에 도입되기 시작한 디지털 관람 방식과 같은 방향이다."},{"label":"최신 환기·모니터링 설비로 원본 관람을 유지한다","delta":{"preservation":5,"public":15,"authenticity":8},"outcome":"사람들은 진짜 동굴을 걷지만, 설비 유지비와 잔여 위험이 따른다.","compare":"기술로 원본을 지키며 관람하려는 실험이 이어지고 있다."},{"label":"관광객을 더 받아 지역 경제를 우선한다","delta":{"preservation":-20,"public":16,"authenticity":-5},"outcome":"관광 수익은 늘지만 벽화는 더 빠르게 사라진다.","compare":"벽화가 이미 빠르게 훼손되고 있다는 여행 후기들이 그 대가를 보여준다."}]},"vrUrl":"https://maps.app.goo.gl/wvr6kmroXru8jBE46","vrLabel":"마구라 동굴 360° VR 체험"},{"id":"pre-04","era":"선사","eraOrder":4,"name":"세라 다 카피바라","subtitle":"아메리카 대륙 최고(最古)의 예술 보고","region":"브라질 피아우이주","period":"약 25,000년 전~12,000년 전","yearNum":-20000,"discovery":"1973년 고고학 조사를 통해 발견된 브라질 피아우이 주의 사암 바위 그늘에서, 25,000년 전~12,000년 전의 암벽화가 확인되었다.","keyQuestion":"아메리카 대륙에 사람은 언제, 어디서부터 살기 시작했을까?","quiz":{"question":"세라 다 카피바라 암벽화가 있는 나라는?","choices":["브라질","아르헨티나","페루","멕시코"],"answerIndex":0,"explanation":"브라질 피아우이 주의 사암 바위 그늘에 25,000년 전~12,000년 전 암벽화가 남아 있습니다.","difficulty":"basic"},"quizHard":{"question":"세라 다 카피바라의 발견이 정면으로 도전한 기존 학설은?","choices":["클로비스 우선 이론","수몰 신전 이론","시나이 이콘설","로마 콘크리트설"],"answerIndex":0,"explanation":"사람들이 아메리카에 약 13,000년 전 클로비스 사람들부터 먼저 왔다는 '클로비스 우선 이론'에 25,000년 전 유적이 도전했습니다.","difficulty":"hard"},"dilemma":{"title":"기후가 바뀌는 갤러리","situation":"세라 다 카피바라는 1991년 유네스코 세계문화유산이 되었지만, 기후 변화로 인한 강우 패턴 변화, 관광객 증가, 주변 개발 압력이 유산을 위협한다. 건조한 기후에서 수분이나 온도가 조금만 변해도 그림이 빠르게 훼손될 수 있다.","clues":["기후 변화로 강우 패턴이 바뀌고 관광객과 개발 압력이 늘었다","건조한 기후에서 수분·온도 변화가 생기면 그림이 빠르게 훼손된다","공원은 실시간 모니터링과 방문객 제한, 전문 가이드 의무화를 도입했다"],"options":[{"label":"방문객 수 제한·전문 가이드 의무·실시간 환경 모니터링을 유지한다","delta":{"preservation":15,"public":5,"authenticity":5},"outcome":"유적은 지켜지지만, 가까운 곳에 사는 아이들은 보기 어려워진다.","compare":"실제 공원이 도입한 방식이다."},{"label":"관광을 대폭 늘려 지역 경제와 인식을 높인다","delta":{"preservation":-20,"public":18,"authenticity":-5},"outcome":"사람들은 더 많이 오지만 바위 그늘의 미기후가 흔들린다.","compare":"관광객 증가가 이미 위협 요인으로 꼽힌다."},{"label":"바위 그늘에 보호 차양과 센서를 설치해 관람과 보존을 함께 노린다","delta":{"preservation":8,"public":10,"authenticity":-8},"outcome":"인공 구조물이 그림을 지키는 대신, 원래의 풍경은 조금 달라진다.","compare":"모니터링 기술을 넓힌 선택으로, 원형 훼손 위험이라는 대가가 따른다."}]},"vrUrl":"https://maps.app.goo.gl/7vsgLa3EL3atkj4A8","vrLabel":"세라 다 카피바라 360° VR 체험"}];
+const LOCKED = [{"eraOrder":5,"era":"선사","name":"빌렌도르프의 비너스"},{"eraOrder":6,"era":"선사","name":"로셀의 비너스"},{"eraOrder":7,"era":"선사","name":"브라상푸이의 비너스"},{"eraOrder":8,"era":"선사","name":"코스텐키의 비너스"},{"eraOrder":9,"era":"선사","name":"스톤헨지"},{"eraOrder":10,"era":"선사","name":"알타 암각화"},{"eraOrder":11,"era":"선사","name":"리오 핀투라스"},{"eraOrder":12,"era":"선사","name":"네브라 스카이 디스크"},{"eraOrder":13,"era":"고대","name":"우르의 지구라트"},{"eraOrder":14,"era":"고대","name":"바빌론의 이슈타르 문"},{"eraOrder":15,"era":"고대","name":"기자의 피라미드와 스핑크스"},{"eraOrder":16,"era":"고대","name":"아부심벨 신전"},{"eraOrder":17,"era":"고대","name":"크노소스 궁전"},{"eraOrder":18,"era":"고대","name":"미케네의 사자문"},{"eraOrder":19,"era":"고대","name":"파르테논 신전"},{"eraOrder":20,"era":"고대","name":"델포이 아폴론 신전과 청동 마부상"},{"eraOrder":21,"era":"고대","name":"판테온"},{"eraOrder":22,"era":"고대","name":"콜로세움"},{"eraOrder":23,"era":"고대","name":"폼페이 비밀의 저택 벽화"},{"eraOrder":24,"era":"고대","name":"트라야누스 기둥"},{"eraOrder":25,"era":"중세","name":"프리실라 카타콤"},{"eraOrder":26,"era":"중세","name":"산타 푸덴치아나 성당"},{"eraOrder":27,"era":"중세","name":"산타 사비나 성당"},{"eraOrder":28,"era":"중세","name":"갈라 플라치디아 영묘"},{"eraOrder":29,"era":"중세","name":"하기아 소피아"},{"eraOrder":30,"era":"중세","name":"산 비탈레 성당"},{"eraOrder":31,"era":"중세","name":"성 카타리나 수도원"},{"eraOrder":32,"era":"중세","name":"코라 교회"},{"eraOrder":33,"era":"중세","name":"콩크 생트푸아 성당"},{"eraOrder":34,"era":"중세","name":"산티아고 데 콤포스텔라 대성당"},{"eraOrder":35,"era":"중세","name":"피사 대성당 광장"},{"eraOrder":36,"era":"중세","name":"바이외 태피스트리"},{"eraOrder":37,"era":"중세","name":"생드니 수도원 성당"},{"eraOrder":38,"era":"중세","name":"샤르트르 대성당"},{"eraOrder":39,"era":"중세","name":"쾰른 대성당"},{"eraOrder":40,"era":"중세","name":"파리 노트르담 대성당"}];              // demo only: manifest of locked sites
+const IS_FULL = EDITION === 'full';
+const TOTAL_ALL = 40;
+const FREE_LIMIT = 4;
+const PLAYABLE_TOTAL = IS_FULL ? 40 : FREE_LIMIT;
+
+/* ============================================================
+   STATE / STORAGE
+   ============================================================ */
+const STORE_KEY = 'vrArtGame.v1.' + EDITION;
+const DEFAULT_STATE = {stamps:{}, best:0, name:'', difficulty:'basic'};
+let state = loadState();
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return {...DEFAULT_STATE, stamps:{}};
+    const p = JSON.parse(raw);
+    return {...DEFAULT_STATE, ...p, stamps: p.stamps || {}};
+  }catch(e){ return {...DEFAULT_STATE, stamps:{}}; }
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function siteById(id){ return SITES.find(s=>s.id===id) || null; }
+function isPlayable(s){ return IS_FULL || s.eraOrder <= FREE_LIMIT; }
+function stampCount(){ return SITES.filter(s=>state.stamps[s.id]).length; }
+function eraSites(era){ return SITES.filter(s=>s.era===era); }
+function eraTotal(era){
+  if(IS_FULL) return era==='선사'?12:era==='고대'?12:16;
+  return eraSites(era).length;
+}
+function eraStamped(era){ return eraSites(era).filter(s=>state.stamps[s.id]).length; }
+function allSlots(){
+  if(IS_FULL) return SITES.slice().sort((a,b)=>a.eraOrder-b.eraOrder);
+  return SITES.concat(LOCKED).sort((a,b)=>a.eraOrder-b.eraOrder);
+}
+function updateTopProgress(){
+  document.getElementById('stampTotal').textContent = stampCount();
+  document.getElementById('stampMax').textContent = PLAYABLE_TOTAL;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (sel, root=document)=>root.querySelector(sel);
+const $$ = (sel, root=document)=>Array.from(root.querySelectorAll(sel));
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function eraCls(era){ return era==='선사'?'pre':era==='고대'?'anc':'med'; }
+function eraBadge(era, solid=false){ return `<span class="era-badge era-${eraCls(era)}${solid?' solid':''}">${esc(era)}</span>`; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function clamp(v,lo=0,hi=100){ return Math.max(lo, Math.min(hi, v)); }
+function yearLabel(y){ return y<0 ? `기원전 ${Math.abs(y).toLocaleString('ko-KR')}년경` : `서기 ${y.toLocaleString('ko-KR')}년경`; }
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; }
+let toastTimer=null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));
+  }
+  fallbackCopy(text); return Promise.resolve();
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea'); ta.value = text;
+  ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function modalOpen(html, {narrow=false, onClose=null} = {}){
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `<div class="modal-overlay" data-overlay="1"><div class="modal-dialog ${narrow?'narrow':''}" role="dialog" aria-modal="true">
+    <button class="modal-close" data-action="modal-close" aria-label="닫기">✕</button>
+    <div class="modal-body">${html}</div></div></div>`;
+  root._onClose = onClose;
+  const ov = $('.modal-overlay', root);
+  ov.addEventListener('click', e=>{ if(e.target===ov) closeModal(); });
+}
+function closeModal(){
+  const root = document.getElementById('modalRoot');
+  const cb = root._onClose;
+  root.innerHTML = ''; root._onClose = null;
+  if(cb) cb();
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('modalRoot').innerHTML) closeModal(); });
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+let currentMode = 'explore';
+const VALID_MODES = ['explore','dilemma','arcade','codex'];
+function setMode(mode, {push=false} = {}){
+  if(!VALID_MODES.includes(mode)) mode = 'explore';
+  if(arc.timerId){ clearInterval(arc.timerId); arc.timerId=null; }
+  if(arc.advTimer){ clearTimeout(arc.advTimer); arc.advTimer=null; }
+  currentMode = mode;
+  state.lastMode = mode; saveState();
+  try{
+    const url = new URL(window.location.href);
+    url.searchParams.set('mode', mode);
+    history.replaceState(null, '', url.toString());
+  }catch(e){}
+  $$('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
+  closeModal();
+  render();
+}
+function render(){
+  updateTopProgress();
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  if(currentMode==='explore') renderExplore(app);
+  else if(currentMode==='dilemma') renderDilemma(app);
+  else if(currentMode==='arcade') renderArcade(app);
+  else renderCodex(app);
+}
+
+/* ============================================================
+   DEMO BANNER
+   ============================================================ */
+function demoBanner(){
+  if(IS_FULL) return '';
+  return `<div class="demo-banner"><span class="ico">🎟️</span><div><b>무료 체험판</b> · 선사 미술 앞 4곳을 무료로 열었어요. 나머지 36곳은 <b>전자책 부록 또는 수업 패키지</b>에서 전체 40유적을 열 수 있어요.</div></div>`;
+}
+function lockNoticeHtml(siteName){
+  return `<div style="text-align:center;padding:8px 4px 4px">
+    <div style="font-size:46px;line-height:1.1">🔒</div>
+    <h2 class="serif" style="margin:8px 0 6px;font-size:24px">잠금된 유적이에요</h2>
+    ${siteName?`<p style="margin:0 0 8px;color:#6e6352"><b>${esc(siteName)}</b></p>`:''}
+    <div class="demo-banner" style="text-align:left;margin:12px 0 0"><span class="ico">📚</span><div>이 체험판에서는 <b>선사 미술 앞 4곳</b>만 무료로 열려 있어요.<br><b>전자책 부록 또는 수업 패키지</b>에서 전체 40유적을 열 수 있어요.</div></div>
+    <button class="btn btn-navy" style="margin-top:16px" data-action="modal-close">확인</button>
+  </div>`;
+}
+function openLockModal(siteName){ modalOpen(lockNoticeHtml(siteName), {narrow:true}); }
+
+/* ============================================================
+   EXPLORE MODE
+   ============================================================ */
+let exploreEra = '선사';
+let session = null;
+
+function renderExplore(app){
+  const eras = ['선사','고대','중세'];
+  if(!eras.includes(exploreEra)) exploreEra = '선사';
+  const diff = state.difficulty === 'hard' ? 'hard' : 'basic';
+  const eraList = IS_FULL ? eraSites(exploreEra) : allSlots().filter(s=>s.era===exploreEra);
+  const cards = eraList.map(s=>{
+    const playable = isPlayable(s);
+    const stamped = !!state.stamps[s.id];
+    if(!playable){
+      return `<button class="site-card locked" data-era="${s.era}" data-order="${s.eraOrder}" data-action="locked-site" aria-label="${esc(s.name)} 잠금">
+        <span class="num">${String(s.eraOrder).padStart(2,'0')} · ${esc(s.era)}</span>
+        <h3>${esc(s.name)}</h3>
+        <span class="sub">전체 40유적판에서 열립니다</span>
+        <span class="meta"><span>전자책 부록 · 수업 패키지</span><span class="stamp-mark" style="background:#e9e2d3;border-color:#d5c9b0;color:#8a7c63">잠금</span></span>
+      </button>`;
+    }
+    return `<button class="site-card ${stamped?'stamped':''}" data-era="${s.era}" data-site="${s.id}" data-action="open-site" aria-label="${esc(s.name)} ${stamped?'다시 보기':'탐험하기'}">
+      <span class="num">${String(s.eraOrder).padStart(2,'0')} · ${esc(s.era)}</span>
+      <h3>${esc(s.name)}</h3>
+      <span class="sub">${esc(s.subtitle)}</span>
+      <span class="meta"><span>${esc(s.region.split(' (')[0])}</span>${stamped?`<span class="stamp-mark">🏅 탐험 완료</span>`:`<span class="stamp-mark" style="background:#eef3f7;border-color:#c3d6e4;color:#2c4a68">도전</span>`}</span>
+    </button>`;
+  }).join('');
+  const allDone = IS_FULL ? stampCount()===TOTAL_ALL : stampCount()===FREE_LIMIT;
+  app.innerHTML = `
+  <section class="hero">
+    <div class="hero-kicker">🧭 40유적 시간 탐험대</div>
+    <h1>선사에서 중세까지, 40곳의 유적을<br>한 칸씩 탐험하세요</h1>
+    <p>유적의 발견 이야기와 핵심 질문을 읽고, 퀴즈를 풀고, 보존 딜레마를 선택하면 스탬프가 찍힙니다. 스탬프를 모으면 360° VR 체험과 탐험 완료 인증서가 열려요.</p>
+    <div class="hero-meta">
+      <span>🏛️ 선사 12 · 고대 12 · 중세 16</span><span>🎯 퀴즈 기본·심화</span><span>⚖️ 정답 없는 보존 딜레마</span><span>📖 기록은 자동 저장</span>
+    </div>
+    <div class="explore-tools">
+      <button class="btn btn-primary" data-action="${allDone?'open-cert':'jump-first'}" style="min-height:46px">${allDone?'🏅 탐험 완료 인증서 보기':'▶ 오늘의 탐험 시작'}</button>
+      <button class="btn btn-ghost" style="background:rgba(255,255,255,.08);color:#fdf4e2;border-color:rgba(255,255,255,.25);min-height:46px" data-action="open-cert">🏅 인증서 · 기록 카드</button>
+    </div>
+  </section>
+  ${demoBanner()}
+  <div class="era-tabs" role="tablist" aria-label="시대 선택">
+    ${eras.map(e=>`<button class="era-tab ${e===exploreEra?'active':''}" data-era-tab="${e}" role="tab" aria-selected="${e===exploreEra}">
+      <span class="dot"></span><span><span class="t-name">${e==='선사'?'선사 미술':e==='고대'?'고대 미술':'중세 미술'}</span><span class="t-sub">${e==='선사'?'동굴·비너스·거석':e==='고대'?'메소포타미아·그리스·로마':'초기 기독교·비잔틴·고딕'}</span></span>
+      <span class="t-count">${eraStamped(e)}/${eraTotal(e)}</span>
+    </button>`).join('')}
+  </div>
+  <div class="section-head">
+    <div><h2>${exploreEra} 미술 여행 <span style="font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:500">${eraList.length}곳</span></h2><p>유적 카드를 눌러 탐험을 시작하세요.</p></div>
+    <div class="diff-switch" title="퀴즈 난이도">
+      <button class="${diff==='basic'?'on':''}" data-action="set-diff" data-diff="basic">기본 퀴즈</button>
+      <button class="${diff==='hard'?'on':''}" data-action="set-diff" data-diff="hard">심화 퀴즈</button>
+    </div>
+  </div>
+  <div class="site-grid">${cards}</div>
+
+  <div class="teacher-box">
+    <h3>👩‍🏫 교사용 바로가기</h3>
+    <p>학생에게 모드별 링크를 그대로 보내면 바로 그 모드로 열려요. 버튼을 누르면 링크가 복사됩니다.</p>
+    <div class="teacher-actions">
+      <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="explore">🧭 탐험대 링크 복사</button>
+      <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="dilemma">🔍 딜레마 링크 복사</button>
+      <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="arcade">⚡ 아케이드 링크 복사</button>
+      <button class="btn btn-sm btn-soft" data-action="copy-link" data-mode="codex">📖 도감 링크 복사</button>
+      <button class="btn btn-sm btn-danger" data-action="ask-reset">♻️ 진행 기록 초기화</button>
+    </div>
+  </div>`;
+
+  // events
+  $$('[data-era-tab]', app).forEach(b=>b.addEventListener('click', ()=>{ exploreEra = b.dataset.eraTab; renderExplore(app); }));
+  $$('[data-action="set-diff"]', app).forEach(b=>b.addEventListener('click', ()=>{ state.difficulty = b.dataset.diff; saveState(); renderExplore(app); }));
+  $$('[data-action="open-site"]', app).forEach(b=>b.addEventListener('click', ()=>openSiteSession(b.dataset.site)));
+  $$('[data-action="locked-site"]', app).forEach(b=>b.addEventListener('click', ()=>openLockModal(b.getAttribute('aria-label').replace(' 잠금',''))));
+  $$('[data-action="copy-link"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    const url = window.location.href.split('?')[0] + '?mode=' + b.dataset.mode;
+    copyText(url).then(()=>toast('바로가기 링크를 복사했어요: ?mode=' + b.dataset.mode));
+  }));
+  $$('[data-action="ask-reset"]', app).forEach(b=>b.addEventListener('click', openResetModal));
+  $$('[data-action="open-cert"]', app).forEach(b=>b.addEventListener('click', ()=>openCertModal()));
+  $$('[data-action="jump-first"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    const first = eraSites(exploreEra).find(s=>isPlayable(s) && !state.stamps[s.id]) || eraSites(exploreEra).find(isPlayable);
+    if(first) openSiteSession(first.id);
+  }));
+}
+
+/* ---------- site session ---------- */
+function openSiteSession(siteId){
+  const site = siteById(siteId);
+  if(!site) return;
+  if(!isPlayable(site)){ openLockModal(site.name); return; }
+  const prev = state.stamps[site.id];
+  const doneDilemma = !!(prev && typeof prev.option === 'number' && prev.gauges);
+  const useDiff = prev ? (prev.difficulty || state.difficulty) : (state.difficulty==='hard'?'hard':'basic');
+  session = {
+    siteId, site,
+    difficulty: useDiff,
+    quizOrder: shuffle([0,1,2,3]),
+    quizStage: doneDilemma ? 'done' : 'asking',   // asking | dilemma | done
+    wrongPicks: [],
+    clueOpen: [false,false,false],
+    chosen: doneDilemma ? prev.option : -1,
+    fromGauges: doneDilemma ? prev.fromGauges : null,
+    toGauges: doneDilemma ? prev.gauges : null,
+    replay: !!doneDilemma,
+    justStamped: false,
+    justCompletedEra: false
+  };
+  modalOpen('<div id="siteSession"></div>');
+  renderSiteSession();
+}
+function quizData(site, difficulty){ return difficulty==='hard' && site.quizHard ? site.quizHard : site.quiz; }
+function renderSiteSession(){
+  const box = document.getElementById('siteSession');
+  if(!box || !session) return;
+  const s = session.site;
+  const q = quizData(s, session.difficulty);
+  const prev = state.stamps[s.id];
+  const stamped = !!prev;
+
+  const quizChoicesHtml = session.quizOrder.map((origIdx, dispIdx)=>{
+    const isWrongPick = session.wrongPicks.includes(dispIdx);
+    const isCorrectShown = session.quizStage !== 'asking' && origIdx === q.answerIndex;
+    const cls = isCorrectShown ? 'correct' : (isWrongPick ? 'wrong' : '');
+    return `<button class="choice ${cls}" data-action="quiz-choice" data-disp="${dispIdx}" ${(session.quizStage!=='asking'||isWrongPick)?'disabled':''}>
+      <span class="mark">${isCorrectShown?'✓':isWrongPick?'✕':String.fromCharCode(65+dispIdx)}</span><span>${esc(q.choices[origIdx])}</span></button>`;
+  }).join('');
+
+  let quizBlock = '';
+  if(session.quizStage === 'asking'){
+    quizBlock = `<div class="block">
+      <h4><span class="step-pill">STEP 1</span> 퀴즈 <span style="font-size:12px;color:var(--muted);font-weight:500">${session.difficulty==='hard'?'심화':'기본'} 난이도</span>
+        <span class="diff-switch"><button class="${session.difficulty==='basic'?'on':''}" data-action="sess-diff" data-diff="basic">기본</button><button class="${session.difficulty==='hard'?'on':''}" data-action="sess-diff" data-diff="hard" ${s.quizHard?'':'disabled'}>심화</button></span>
+      </h4>
+      <div class="q-text">${esc(q.question)}</div>
+      <div class="choices">${quizChoicesHtml}</div>
+      ${session.wrongPicks.length?`<div class="feedback bad">아쉬워요! 다시 한번 골라 보세요. (틀린 선택지는 표시했어요)</div>`:''}
+    </div>`;
+  } else {
+    quizBlock = `<div class="block">
+      <h4><span class="step-pill">STEP 1</span> 퀴즈 완료 <span style="font-size:12px;color:var(--muted);font-weight:500">${session.difficulty==='hard'?'심화':'기본'} 난이도</span>
+        ${stamped && session.replay ? `<button class="btn btn-sm btn-ghost" style="margin-left:auto" data-action="replay">↻ 다시 풀기</button>`:''}
+      </h4>
+      <div class="q-text" style="margin-bottom:8px">${esc(q.question)}</div>
+      <div class="choices">${quizChoicesHtml}</div>
+      <div class="feedback ok" style="margin-top:10px"><b>정답!</b> ${esc(q.explanation)}</div>
+    </div>`;
+  }
+
+  let dilemmaBlock = '';
+  if(session.quizStage === 'asking'){
+    dilemmaBlock = `<div class="block locked-block">🔒 퀴즈를 맞히면 보존 딜레마가 열려요</div>`;
+  } else if(session.quizStage === 'dilemma'){
+    const dm = s.dilemma;
+    dilemmaBlock = `<div class="block">
+      <h4><span class="step-pill">STEP 2</span> ${esc(dm.title)} <span style="font-size:12px;color:var(--muted);font-weight:500">정답은 없어요</span></h4>
+      <p style="margin:0 0 10px;font-size:14.5px">${esc(dm.situation)}</p>
+      <div class="clues">
+        ${dm.clues.map((c,i)=>`<button class="clue ${session.clueOpen[i]?'open':''}" data-action="clue" data-i="${i}" ${session.clueOpen[i]?'disabled':''}>
+          <span class="clue-n">단서 ${i+1} ${session.clueOpen[i]?'':'· 눌러서 열기'}</span><span>${session.clueOpen[i]?esc(c):'🔍 단서 카드'}</span></button>`).join('')}
+      </div>
+      <div class="options">
+        ${dm.options.map((o,i)=>`<button class="option" data-action="option" data-i="${i}">
+          <span class="opt-lbl">${String.fromCharCode(65+i)}. ${esc(o.label)}</span></button>`).join('')}
+      </div>
+    </div>`;
+  } else {
+    const dm = s.dilemma;
+    const o = dm.options[(typeof session.chosen==='number' && session.chosen>=0) ? session.chosen : 0];
+    const base = {preservation:50, public:50, authenticity:50};
+    const from = session.fromGauges || base;
+    const to = session.toGauges || (prev ? prev.gauges : null) || {
+      preservation: clamp(from.preservation + (o.delta.preservation||0)),
+      public: clamp(from.public + (o.delta.public||0)),
+      authenticity: clamp(from.authenticity + (o.delta.authenticity||0))
+    };
+    dilemmaBlock = `<div class="block">
+      <h4><span class="step-pill">STEP 2</span> ${esc(dm.title)}</h4>
+      <p style="margin:0 0 8px;font-size:14px;color:var(--muted)">${esc(dm.situation)}</p>
+      <div class="clues">${dm.clues.map((c,i)=>`<div class="clue open"><span class="clue-n">단서 ${i+1}</span><span>${esc(c)}</span></div>`).join('')}</div>
+      <div class="options">${dm.options.map((op,i)=>`<div class="option ${i===session.chosen?'chosen':''}"><span class="opt-lbl">${String.fromCharCode(65+i)}. ${esc(op.label)}</span>${i===session.chosen?`<span class="delta-chips">${['preservation','public','authenticity'].map(k=>{const d=op.delta[k]||0;return `<span class="delta-chip ${d>=0?'plus':'minus'}">${k==='preservation'?'보존도':k==='public'?'대중성':'원형성'} ${d>0?'+':''}${d}</span>`}).join(' ')}</span>`:''}</div>`).join('')}</div>
+      <div class="gauges">
+        ${gaugeHtml('preservation','보존도', to.preservation, from.preservation)}
+        ${gaugeHtml('public','대중성', to.public, from.public)}
+        ${gaugeHtml('authenticity','원형성', to.authenticity, from.authenticity)}
+      </div>
+      <div class="outcome"><span class="lbl">선택의 결과</span><div>${esc(o.outcome)}</div></div>
+      <div class="compare"><span class="lbl">학계·역사의 선택과 비교</span><div>${esc(o.compare)}</div></div>
+    </div>`;
+  }
+
+  let doneBanner = '';
+  if(session.quizStage === 'done' && stamped){
+    const prevText = session.justStamped ? '스탬프를 새로 찍었어요!' : '이미 탐험한 유적이에요. 도감에 스탬프가 찍혀 있어요.';
+    doneBanner = `<div class="stamp-banner"><span class="big">🏅</span><div><b>${esc(s.name)} 탐험 스탬프</b><span>${prevText}</span></div></div>
+      ${session.justCompletedEra?`<div class="demo-banner" style="margin-top:10px"><span class="ico">🎉</span><div><b>${IS_FULL?exploreEra+' 미술 챕터 완주!':'무료 체험 4곳 완주!'}</b> 탐험 완료 인증서를 만들 수 있어요. <button class="btn btn-sm btn-primary" style="margin-left:6px" data-action="open-cert">🏅 인증서 보기</button></div></div>`:''}
+      <div class="session-actions">
+        ${s.vrUrl?`<a class="btn btn-primary" href="${esc(s.vrUrl)}" target="_blank" rel="noopener noreferrer" data-action="vr-open">🌐 360° VR 체험 열기</a>`:`<span class="chip">이 유적은 VR 링크가 없어 안내만 제공해요</span>`}
+        <button class="btn btn-navy" data-action="next-site">다음 유적으로 →</button>
+        <button class="btn btn-ghost" data-action="modal-close">목록으로</button>
+      </div>`;
+  }
+
+  box.innerHTML = `
+    <div class="session-head">
+      <div style="flex:1 1 260px">
+        <div class="session-num">${String(s.eraOrder).padStart(2,'0')} / 40 · ${esc(s.era)}</div>
+        <h2 class="session-title">${esc(s.name)}</h2>
+        <p class="session-sub">${esc(s.subtitle)}</p>
+        <div class="chip-row">
+          ${eraBadge(s.era)}<span class="chip">📍 ${esc(s.region)}</span><span class="chip">🕰️ ${esc(s.period)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="discovery"><div class="lbl">발견의 순간</div><p>${esc(s.discovery)}</p></div>
+    <div class="keyq">🤔 ${esc(s.keyQuestion)}</div>
+    <div class="blocks">${quizBlock}${dilemmaBlock}</div>
+    ${doneBanner}`;
+
+  // animate gauges
+  requestAnimationFrame(()=>{
+    $$('.gauge-fill', box).forEach(el=>{ el.style.width = (el.dataset.target||0) + '%'; });
+  });
+}
+function gaugeHtml(key, label, value, from){
+  const d = Math.round(value - (from==null?value:from));
+  return `<div class="gauge"><div class="gauge-head"><span>${label}${d!==0?`<span class="delta-chip ${d>0?'plus':'minus'}">${d>0?'+':''}${d}</span>`:''}</span><b>${Math.round(value)}</b></div>
+    <div class="gauge-track"><div class="gauge-fill ${key}" data-target="${Math.round(value)}" style="width:${Math.round(from==null?0:from)}%"></div></div></div>`;
+}
+
+function handleModalClick(e){
+  const t = e.target.closest('[data-action]');
+  if(!t) return;
+  const act = t.dataset.action;
+  if(act==='modal-close'){ closeModal(); return; }
+
+  // ---- site session modal ----
+  if(document.getElementById('siteSession') && session){
+    if(act==='sess-diff'){
+      if(t.dataset.diff==='hard' && !session.site.quizHard) return;
+      session.difficulty = t.dataset.diff;
+      session.quizOrder = shuffle([0,1,2,3]); session.wrongPicks = [];
+      session.quizStage = session.replay ? 'done' : 'asking';
+      renderSiteSession(); return;
+    }
+    if(act==='quiz-choice'){
+      if(session.quizStage!=='asking') return;
+      const disp = Number(t.dataset.disp);
+      const orig = session.quizOrder[disp];
+      const q = quizData(session.site, session.difficulty);
+      if(orig === q.answerIndex){ session.quizStage = 'dilemma'; renderSiteSession(); }
+      else { if(!session.wrongPicks.includes(disp)) session.wrongPicks.push(disp); renderSiteSession(); }
+      return;
+    }
+    if(act==='clue'){ session.clueOpen[Number(t.dataset.i)] = true; renderSiteSession(); return; }
+    if(act==='option'){
+      const i = Number(t.dataset.i);
+      const o = session.site.dilemma.options[i];
+      const from = {preservation:50, public:50, authenticity:50};
+      const to = {preservation:clamp(50+(o.delta.preservation||0)), public:clamp(50+(o.delta.public||0)), authenticity:clamp(50+(o.delta.authenticity||0))};
+      session.chosen = i; session.fromGauges = from; session.toGauges = to; session.quizStage = 'done';
+      const wasStamped = !!state.stamps[session.site.id];
+      state.stamps[session.site.id] = {...(state.stamps[session.site.id]||{at:Date.now(), mode:'explore'}), at: state.stamps[session.site.id]?.at || Date.now(), difficulty:session.difficulty, option:i, fromGauges:from, gauges:to, exploreDone:true};
+      session.justStamped = !wasStamped;
+      session.justCompletedEra = (eraStamped(session.site.era) === eraTotal(session.site.era)) && !wasStamped;
+      saveState(); updateTopProgress(); renderSiteSession();
+      if(session.justCompletedEra){
+        setTimeout(()=>{ if(document.getElementById('siteSession') && session && session.quizStage==='done' && !document.querySelector('.cert-card')) openCertModal(session.site.era); }, 900);
+      }
+      return;
+    }
+    if(act==='replay'){
+      session.replay=false; session.quizStage='asking'; session.wrongPicks=[]; session.quizOrder=shuffle([0,1,2,3]);
+      session.chosen=-1; session.fromGauges=null; session.toGauges=null; session.justStamped=false; session.justCompletedEra=false; renderSiteSession(); return;
+    }
+    if(act==='next-site'){
+      const list = eraSites(session.site.era).filter(isPlayable);
+      const cur = list.findIndex(x=>x.id===session.site.id);
+      const next = list[(cur+1)%list.length];
+      if(next && next.id!==session.site.id) openSiteSession(next.id);
+      return;
+    }
+    if(act==='open-cert'){ openCertModal(session.site.era); return; }
+    return;
+  }
+
+  // ---- certificate modal ----
+  if(document.getElementById('certCard')){
+    if(act==='cert-save-name'){
+      const inp = document.getElementById('certNameInput'); if(inp){ state.name = inp.value.trim(); saveState(); document.getElementById('certName').textContent = state.name || '이름을 입력하세요'; toast('이름을 저장했어요'); }
+      return;
+    }
+    if(act==='cert-print'){
+      document.body.classList.add('printing-cert');
+      const clean = ()=>{ document.body.classList.remove('printing-cert'); window.removeEventListener('afterprint', clean); };
+      window.addEventListener('afterprint', clean);
+      window.print(); setTimeout(clean, 1500); return;
+    }
+    return;
+  }
+
+  // ---- reset confirm modal ----
+  if(act==='do-reset'){
+    state = {...DEFAULT_STATE, stamps:{}}; saveState();
+    closeModal(); session=null; resetArcade(); toast('진행 기록을 모두 지웠어요'); render(); return;
+  }
+
+  // ---- codex detail modal ----
+  if(act==='codex-go-explore'){
+    const s = siteById(t.dataset.id);
+    if(s){ closeModal(); exploreEra = s.era; setMode('explore'); setTimeout(()=>openSiteSession(s.id),0); }
+    return;
+  }
+}
+document.getElementById('modalRoot').addEventListener('click', handleModalClick);
+
+/* ---------- certificate ---------- */
+function openCertModal(era){
+  const n = stampCount();
+  const complete = IS_FULL ? n===TOTAL_ALL : n===FREE_LIMIT;
+  const chapter = !!(era && eraTotal(era)>0 && eraStamped(era)===eraTotal(era));
+  const name = state.name || '';
+  const title = complete ? (IS_FULL?'탐험 완료 인증서':'무료 체험 수료증') : chapter ? `${era} 미술 탐험 인증서` : '탐험 기록 카드';
+  const line = complete ? `위 탐험가는 「360° VR 미술사 여행」 ${IS_FULL?'40유적':'체험 4유적'}을 모두 탐험하고 스탬프를 모았습니다.` : chapter ? `${era} 미술 ${eraTotal(era)}곳을 모두 탐험하고 스탬프를 모았습니다.` : `지금까지 ${n}곳의 유적을 탐험하고 스탬프를 모았습니다.`;
+  modalOpen(`<div class="cert-wrap">
+    <div class="cert-card" id="certCard">
+      <div class="cert-top">360° VR ART HISTORY JOURNEY</div>
+      <h2>${title}</h2>
+      <div class="cert-name" id="certName">${esc(name || '이름을 입력하세요')}</div>
+      <div class="cert-line">${line}</div>
+      <div class="cert-counts">
+        <span>선사 ${eraStamped('선사')}/${eraTotal('선사')}</span>
+        <span>고대 ${eraStamped('고대')}/${eraTotal('고대')}</span>
+        <span>중세 ${eraStamped('중세')}/${eraTotal('중세')}</span>
+      </div>
+      <div class="cert-line" style="font-family:var(--serif);font-size:15px">“시간과 문화를 뛰어넘는 예술의 힘을 만났습니다.”</div>
+      <div class="cert-date">${todayStr()} · 박해원 지음 · 아트샘</div>
+      <div class="cert-seal">VR<br>탐험<br>인증</div>
+    </div>
+    <div class="cert-name-input no-print">
+      <input type="text" id="certNameInput" maxlength="20" placeholder="인증서에 넣을 이름" value="${esc(name)}" aria-label="인증서 이름">
+      <button class="btn btn-navy btn-sm" data-action="cert-save-name">이름 저장</button>
+    </div>
+    <div class="session-actions no-print" style="justify-content:center">
+      <button class="btn btn-primary" data-action="cert-print">🖨️ 인쇄 / PDF 저장</button>
+      <button class="btn btn-ghost" data-action="modal-close">닫기</button>
+    </div>
+    <p class="no-print" style="font-size:12.5px;color:var(--muted);margin:10px 0 0">화면 캡처로 제출하거나 인쇄·PDF 저장으로 보관할 수 있어요.</p>
+  </div>`, {narrow:false});
+  const root = document.getElementById('modalRoot');
+  const input = $('#certNameInput', root);
+  const applyName = ()=>{
+    const v = input.value.trim();
+    state.name = v; saveState();
+    $('#certName', root).textContent = v || '이름을 입력하세요';
+  };
+  input.addEventListener('input', applyName);
+}
+
+/* ---------- reset modal ---------- */
+function openResetModal(){
+  modalOpen(`<div style="text-align:center;padding:6px 2px 2px">
+    <div style="font-size:40px">♻️</div>
+    <h2 class="serif" style="margin:6px 0 6px;font-size:22px">진행 기록을 모두 지울까요?</h2>
+    <p style="color:#6e6352;font-size:14.5px;margin:0 0 4px">모은 스탬프(<b>${stampCount()}개</b>), 아케이드 최고 기록(<b>${state.best}점</b>), 도감 기록이 이 기기에서 사라져요.</p>
+    <div class="session-actions" style="justify-content:center">
+      <button class="btn btn-ghost" data-action="modal-close">취소</button>
+      <button class="btn btn-danger" data-action="do-reset" style="font-weight:800">기록 지우기</button>
+    </div>
+  </div>`, {narrow:true});
+}
+
+/* ============================================================
+   DILEMMA MODE
+   ============================================================ */
+let dilemma = {view:'start', queue:[], idx:0, gauges:null, log:[], clues:[false,false,false], chosen:-1, single:false, fromGauges:null, toGauges:null};
+function resetDilemma(){ dilemma = {view:'start', queue:[], idx:0, gauges:{preservation:50, public:50, authenticity:50}, log:[], clues:[false,false,false], chosen:-1, single:false, fromGauges:null, toGauges:null}; }
+function startDilemmaRound(ids, single=false){
+  dilemma.queue = ids; dilemma.idx = 0; dilemma.gauges = {preservation:50, public:50, authenticity:50};
+  dilemma.log = []; dilemma.view = 'round'; dilemma.single = single;
+  prepareDilemmaRound();
+}
+function prepareDilemmaRound(){
+  dilemma.clues = [false,false,false]; dilemma.chosen = -1; dilemma.fromGauges=null; dilemma.toGauges=null;
+}
+function curatorType(g){
+  const arr = [
+    {k:'preservation', name:'원형 수호자', desc:'유물의 진본과 원형을 최우선으로 지키는 큐레이터예요. 시간이 남긴 흔적까지 함께 지키려 합니다.'},
+    {k:'public', name:'열린 박물관 설계자', desc:'더 많은 사람이 유산을 만날 수 있게 문을 여는 큐레이터예요. 경험과 교육의 힘을 믿습니다.'},
+    {k:'authenticity', name:'진본 외교관', desc:'유물이 만들어진 자리와 역사적 맥락을 지키는 큐레이터예요. 어디에 있느냐가 무엇보다 중요합니다.'}
+  ].sort((a,b)=> g[b.k]-g[a.k]);
+  if(g[arr[0].k] - g[arr[1].k] <= 6){
+    return {name:'균형 외교관', desc:'보존·개방·진정성 사이에서 어느 한쪽에 치우치지 않고 균형을 잡는 큐레이터예요.'};
+  }
+  return arr[0];
+}
+function renderDilemma(app){
+  app = app || document.getElementById('app');
+  if(!dilemma.gauges) resetDilemma();
+  if(dilemma.view==='start'){
+    const ids = SITES.map(s=>s.id);
+    const hero = `<section class="dilemma-hero">
+      <div class="hero-kicker">🔍 큐레이터의 딜레마</div>
+      <h1>진짜 선택은, 정답이 없습니다</h1>
+      <p>실제 위기와 복원 논쟁 앞에서 단서 카드 3장을 열고 선택하세요. <b>보존도 · 대중성 · 원형성</b> 세 게이지가 실시간으로 움직이고, 마지막에 당신의 큐레이터 유형을 알려 드려요.</p>
+      <div class="dilemma-actions">
+        <button class="btn btn-primary" data-action="d-start-5" style="min-height:48px">▶ 5라운드 랜덤 도전</button>
+      </div>
+    </section>${demoBanner()}`;
+    const cards = ids.map(id=>{
+      const s = siteById(id);
+      return `<button class="dcard" data-action="d-start-one" data-id="${s.id}">
+        <span>${eraBadge(s.era)} <span style="font-size:12px;color:var(--muted)">${esc(s.name)}</span></span>
+        <span class="d-title">${esc(s.dilemma.title)}</span>
+        <span class="d-site">${esc(s.dilemma.situation.slice(0,54))}…</span></button>`;
+    }).join('');
+    app.innerHTML = `${hero}
+      <div class="section-head"><div><h2>사건 카드 ${IS_FULL?'40':'4'}장</h2><p>한 장을 골라 바로 해 볼 수도 있어요.</p></div></div>
+      <div class="dilemma-list">${cards}</div>`;
+    $$('[data-action="d-start-5"]', app).forEach(b=>b.addEventListener('click', ()=>{
+      const all = shuffle(SITES.map(s=>s.id)).slice(0, Math.min(5, SITES.length));
+      startDilemmaRound(all, false); render();
+    }));
+    $$('[data-action="d-start-one"]', app).forEach(b=>b.addEventListener('click', ()=>{ startDilemmaRound([b.dataset.id], true); render(); }));
+    return;
+  }
+  if(dilemma.view==='round'){
+    const s = siteById(dilemma.queue[dilemma.idx]);
+    bbCluesAndOptions(app, s, false);
+    return;
+  }
+  if(dilemma.view==='report'){
+    const g = dilemma.gauges;
+    const type = curatorType(g);
+    const logs = dilemma.log.map((l,i)=>{
+      const s = siteById(l.siteId); const o = s.dilemma.options[l.option];
+      return `<div class="log-item"><b>${i+1}. ${esc(s.name)}</b> — ${esc(s.dilemma.title)}<br><span style="color:#5b4d36">선택: ${esc(o.label)}</span><br><span style="font-size:12.5px;color:#3a6386">${esc(o.compare)}</span></div>`;
+    }).join('');
+    app.innerHTML = `<div class="round-head"><span class="round-chip">큐레이터 리포트 · ${dilemma.log.length}라운드</span><button class="btn btn-sm btn-ghost" data-action="d-back">← 시작으로</button></div>
+      <div class="report-type">
+        <div class="t-kicker">YOUR CURATOR TYPE</div>
+        <h2>${esc(type.name)}</h2>
+        <p>${esc(type.desc)}</p>
+      </div>
+      <div class="card pad">
+        <h3 style="margin:0 0 10px;font-size:17px">최종 게이지</h3>
+        <div class="gauges">
+          ${['preservation','public','authenticity'].map(k=>`<div class="gauge"><div class="gauge-head"><span>${k==='preservation'?'보존도':k==='public'?'대중성':'원형성'}</span><b>${Math.round(g[k])}</b></div><div class="gauge-track"><div class="gauge-fill ${k}" style="width:${Math.round(g[k])}%"></div></div></div>`).join('')}
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">게이지는 정답 점수가 아니라, 내 선택이 어떤 가치에 무게를 두었는지 보여 주는 기록입니다.</p>
+      </div>
+      <div class="section-head"><div><h2>라운드 기록</h2><p>실제 역사·학계의 선택과 비교해 보세요.</p></div></div>
+      <div class="log-list">${logs}</div>
+      <div class="session-actions" style="margin-top:16px">
+        <button class="btn btn-primary" data-action="d-start-5">🔁 다시 도전</button>
+        <button class="btn btn-navy" data-action="go-explore">🧭 탐험대로 가기</button>
+        <button class="btn btn-ghost" data-action="d-back">사건 카드 목록</button>
+      </div>`;
+    $$('[data-action="d-start-5"]', app).forEach(b=>b.addEventListener('click', ()=>{ startDilemmaRound(shuffle(SITES.map(s=>s.id)).slice(0,Math.min(5,SITES.length)), false); render(); }));
+    $$('[data-action="d-back"]', app).forEach(b=>b.addEventListener('click', ()=>{ resetDilemma(); render(); }));
+    $$('[data-action="go-explore"]', app).forEach(b=>b.addEventListener('click', ()=>setMode('explore')));
+    return;
+  }
+}
+function bbCluesAndOptions(app, s, animate){
+  const dm = s.dilemma;
+  const total = dilemma.queue.length;
+  const cur = dilemma.idx + 1;
+  const g = dilemma.gauges;
+  const from = dilemma.fromGauges || g;
+  const to = dilemma.toGauges || g;
+  app.innerHTML = `<div class="round-head">
+      <span class="round-chip">라운드 ${cur} / ${total}</span>
+      <button class="btn btn-sm btn-ghost" data-action="d-back">← 그만두기</button>
+    </div>
+    <div class="card pad" style="margin-top:12px">
+      <div class="chip-row" style="margin-top:0">${eraBadge(s.era, true)}<span class="chip">${esc(s.name)}</span></div>
+      <h2 class="dilemma-title">${esc(dm.title)}</h2>
+      <div class="situation">${esc(dm.situation)}</div>
+      <div class="clues" style="margin-top:12px">
+        ${dm.clues.map((c,i)=>`<button class="clue ${dilemma.clues[i]?'open':''}" data-action="d-clue" data-i="${i}" ${dilemma.clues[i]?'disabled':''}>
+          <span class="clue-n">단서 ${i+1} ${dilemma.clues[i]?'':'· 눌러서 열기'}</span><span>${dilemma.clues[i]?esc(c):'🔍 단서 카드'}</span></button>`).join('')}
+      </div>
+      <div class="options">
+        ${dm.options.map((o,i)=>{
+          const chosen = dilemma.chosen===i;
+          return `<button class="option ${chosen?'chosen':''}" data-action="d-option" data-i="${i}" ${dilemma.chosen>=0?'disabled':''}>
+            <span class="opt-lbl">${String.fromCharCode(65+i)}. ${esc(o.label)}</span>
+            ${chosen?`<span>${['preservation','public','authenticity'].map(k=>{const d=o.delta[k]||0;return `<span class="delta-chip ${d>=0?'plus':'minus'}">${k==='preservation'?'보존도':k==='public'?'대중성':'원형성'} ${d>0?'+':''}${d}</span>`}).join(' ')}</span>`:''}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="gauges" style="margin-top:14px">
+        ${gaugeHtml('preservation','보존도', to.preservation, from.preservation)}
+        ${gaugeHtml('public','대중성', to.public, from.public)}
+        ${gaugeHtml('authenticity','원형성', to.authenticity, from.authenticity)}
+      </div>
+      ${dilemma.chosen>=0?(()=>{ const o=dm.options[dilemma.chosen]; return `
+        <div class="outcome"><span class="lbl">선택의 결과</span><div>${esc(o.outcome)}</div></div>
+        <div class="compare"><span class="lbl">학계·역사의 선택과 비교</span><div>${esc(o.compare)}</div></div>
+        <div class="session-actions"><button class="btn btn-primary btn-block" data-action="d-next">${cur<total?'다음 라운드 →':'큐레이터 리포트 보기 →'}</button></div>`; })():''}
+    </div>`;
+  requestAnimationFrame(()=>{ $$('.gauge-fill', app).forEach(el=>{ el.style.width = (el.dataset.target||0)+'%'; }); });
+  $$('[data-action="d-back"]', app).forEach(b=>b.addEventListener('click', ()=>{ resetDilemma(); render(); }));
+  $$('[data-action="d-clue"]', app).forEach(b=>b.addEventListener('click', ()=>{ dilemma.clues[Number(b.dataset.i)] = true; renderDilemma(app); }));
+  $$('[data-action="d-option"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    if(dilemma.chosen>=0) return;
+    const i = Number(b.dataset.i); const o = dm.options[i];
+    dilemma.fromGauges = {...dilemma.gauges};
+    dilemma.toGauges = {
+      preservation: clamp(dilemma.gauges.preservation + (o.delta.preservation||0)),
+      public: clamp(dilemma.gauges.public + (o.delta.public||0)),
+      authenticity: clamp(dilemma.gauges.authenticity + (o.delta.authenticity||0))
+    };
+    dilemma.gauges = dilemma.toGauges;
+    dilemma.chosen = i;
+    dilemma.log.push({siteId:s.id, option:i});
+    stampSite(s.id, 'dilemma');
+    renderDilemma(app);
+  }));
+  $$('[data-action="d-next"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    if(dilemma.idx+1 < dilemma.queue.length){ dilemma.idx++; prepareDilemmaRound(); renderDilemma(app); }
+    else { dilemma.view='report'; renderDilemma(app); }
+  }));
+}
+function stampSite(id, mode){
+  if(state.stamps[id]) return false;
+  state.stamps[id] = {at:Date.now(), mode, option:null, gauges:null};
+  saveState(); updateTopProgress();
+  return true;
+}
+
+/* ============================================================
+   ARCADE MODE
+   ============================================================ */
+const ARC_TIME = 180;
+let arc = {phase:'start', score:0, lives:3, combo:0, maxCombo:0, timeLeft:ARC_TIME, timerId:null, advTimer:null, round:null, history:[], wrong:[], correctCount:0, total:0, feedback:null, locked:false, sortPicked:[]};
+function resetArcade(){
+  if(arc.timerId){ clearInterval(arc.timerId); arc.timerId=null; }
+  if(arc.advTimer){ clearTimeout(arc.advTimer); arc.advTimer=null; }
+  arc = {phase:'start', score:0, lives:3, combo:0, maxCombo:0, timeLeft:ARC_TIME, timerId:null, advTimer:null, round:null, history:[], wrong:[], correctCount:0, total:0, feedback:null, locked:false, sortPicked:[]};
+}
+function startArcade(){
+  resetArcade();
+  arc.phase='playing'; arc.timerId = setInterval(()=>{
+    if(arc.phase!=='playing') return;
+    arc.timeLeft--;
+    const tEl = document.getElementById('arcTime'); if(tEl) tEl.textContent = fmtTime(arc.timeLeft);
+    const bar = document.getElementById('arcTimeBar'); if(bar) bar.style.width = Math.max(0, arc.timeLeft/ARC_TIME*100) + '%';
+    if(arc.timeLeft<=0){ endArcade(); }
+  }, 1000);
+  nextArcadeRound();
+}
+function fmtTime(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function pickDistinctYears(n){
+  const pool = shuffle(SITES);
+  const picked = [];
+  for(const s of pool){
+    if(picked.every(p=>Math.abs(p.yearNum - s.yearNum) >= 20)) picked.push(s);
+    if(picked.length===n) break;
+  }
+  return picked;
+}
+function nextArcadeRound(){
+  if(arc.phase!=='playing') return;
+  arc.locked=false; arc.feedback=null; arc.sortPicked=[]; arc.selEra=null; arc.selChoice=null;
+  const types = IS_FULL ? ['classify','clue','sort','classify','clue'] : ['classify','clue','sort'];
+  const type = types[Math.floor(Math.random()*types.length)];
+  const pool = SITES.filter(isPlayable);
+  if(type==='classify'){
+    let s; for(let k=0;k<10;k++){ s = pool[Math.floor(Math.random()*pool.length)]; if(!arc.history.slice(-2).some(h=>h.key===s.id+'c')) break; }
+    arc.round = {type, site:s, key:s.id+'c'};
+  } else if(type==='clue'){
+    const s = pool[Math.floor(Math.random()*pool.length)];
+    const others = shuffle(pool.filter(x=>x.id!==s.id)).slice(0,3);
+    const opts = shuffle([s, ...others]);
+    arc.round = {type, site:s, options:opts, key:s.id+'q'};
+  } else {
+    let four = pickDistinctYears(4);
+    if(four.length<4) four = shuffle(pool).slice(0, Math.min(4,pool.length));
+    const order = four.slice().sort((a,b)=>a.yearNum-b.yearNum);
+    arc.round = {type, sites:four, order, key:four.map(x=>x.id).join('|')+'s'};
+  }
+  arc.history.push({key:arc.round.key});
+  renderArcade();
+}
+function arcadeAnswer(correct, sitesInvolved, points){
+  if(arc.locked || arc.phase!=='playing') return;
+  arc.locked = true; arc.total++;
+  if(correct){
+    arc.combo++; arc.maxCombo = Math.max(arc.maxCombo, arc.combo); arc.correctCount++;
+    arc.score += points + Math.min(arc.combo-1, 5)*20;
+    arc.feedback = {ok:true, text:'정답! +' + (points + Math.min(arc.combo-1,5)*20) + '점' + (arc.combo>1?` · ${arc.combo}콤보`: '')};
+  } else {
+    arc.combo = 0; arc.lives--;
+    arc.feedback = {ok:false, text: arc.round.type==='sort' ? `아쉬워요! 정답 순서: ${arc.round.order.map(x=>x.name).join(' → ')}` : `아쉬워요! 정답은 '${arc.round.site.name}'`};
+  }
+  sitesInvolved.forEach(s=>stampSite(s.id, 'arcade'));
+  if(!correct) sitesInvolved.forEach(s=>{ if(!arc.wrong.some(w=>w.id===s.id)) arc.wrong.push(s); });
+  renderArcade();
+  if(arc.lives<=0){ arc.advTimer = setTimeout(()=>endArcade(), 1200); return; }
+  arc.advTimer = setTimeout(()=>{ if(arc.phase==='playing') nextArcadeRound(); }, correct?900:1500);
+}
+function endArcade(){
+  if(arc.timerId){ clearInterval(arc.timerId); arc.timerId=null; }
+  if(arc.advTimer){ clearTimeout(arc.advTimer); arc.advTimer=null; }
+  arc.phase='end';
+  if(arc.score > state.best){ state.best = arc.score; saveState(); }
+  renderArcade();
+}
+function renderArcade(app){
+  app = app || document.getElementById('app');
+  if(arc.phase==='start'){
+    app.innerHTML = `<section class="hero hero-condensed">
+      <div class="hero-kicker">⚡ 3분 미술사 아케이드</div>
+      <h1>3분 안에 콤보를 쌓아라!</h1>
+      <p>① 시대 분류(선사·고대·중세) ② 단서로 유적 맞추기 ③ 4개 유적 연대순 정렬 — 세 가지 라운드가 섞여 나옵니다. 목숨 3개, 시간 3분. 틀린 유적은 끝난 뒤 360° VR로 복습해요.</p>
+      <div class="hero-meta"><span>❤️ 목숨 3</span><span>⏱️ 3분</span><span>🔥 콤보 보너스</span><span>🏆 최고 기록 ${state.best}점</span></div>
+      <div class="dilemma-actions"><button class="btn btn-primary" data-action="arc-start" style="min-height:50px;font-size:17px">▶ 아케이드 시작</button></div>
+    </section>
+    ${demoBanner()}
+    <div class="card pad" style="margin-top:16px">
+      <h3 style="margin:0 0 6px">라운드 3종</h3>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">① <b>시대 분류</b> — 유적을 보고 선사·고대·중세 버튼을 누릅니다. ② <b>단서 맞추기</b> — 지역과 연대 단서로 유적을 고릅니다. ③ <b>연대순 정렬</b> — 오래된 것부터 차례로 4곳을 놓습니다.</p>
+    </div>`;
+    $$('[data-action="arc-start"]', app).forEach(b=>b.addEventListener('click', startArcade));
+    return;
+  }
+  if(arc.phase==='end'){
+    const acc = arc.total ? Math.round(arc.correctCount/arc.total*100) : 0;
+    const reviews = arc.wrong.map(s=>`<div class="review-card">
+        <span>${eraBadge(s.era)}</span><b>${esc(s.name)}</b>
+        <span class="r-meta">${esc(s.region)} · ${esc(s.period)}</span>
+        ${s.vrUrl?`<a href="${esc(s.vrUrl)}" target="_blank" rel="noopener noreferrer">🌐 360° VR로 복습하기 →</a>`:'<span class="r-meta">VR 링크 없음</span>'}
+      </div>`).join('');
+    app.innerHTML = `<div class="card pad">
+      <div class="result-score"><div style="font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:800">ARCADE RESULT</div><div class="big">${arc.score}<span style="font-size:20px;color:var(--muted)">점</span></div>
+        <div class="result-stats"><span>정답 ${arc.correctCount}/${arc.total}</span><span>정확도 ${acc}%</span><span>최대 콤보 ${arc.maxCombo}</span><span>🏆 최고 ${state.best}점</span></div>
+        ${arc.score>=state.best && arc.score>0?'<div class="hs-note">🏆 신기록을 세웠어요!</div>':`<div class="hs-note">최고 기록 ${state.best}점에 도전해 보세요.</div>`}
+      </div>
+      <div class="session-actions" style="margin-top:14px">
+        <button class="btn btn-primary" data-action="arc-start">🔁 다시 도전</button>
+        <button class="btn btn-navy" data-action="go-codex">📖 VR 도감 보기</button>
+        <button class="btn btn-ghost" data-action="go-explore">🧭 탐험대로</button>
+      </div>
+    </div>
+    <div class="section-head"><div><h2>오답 유적 360° VR 복습</h2><p>${arc.wrong.length? '틀린 유적을 VR로 한 번 더 눈에 담아 보세요.' : '틀린 문제가 없어요! 완벽해요 ✨'}</p></div></div>
+    ${arc.wrong.length?`<div class="review-grid">${reviews}</div>`:''}`;
+    $$('[data-action="arc-start"]', app).forEach(b=>b.addEventListener('click', startArcade));
+    $$('[data-action="go-codex"]', app).forEach(b=>b.addEventListener('click', ()=>setMode('codex')));
+    $$('[data-action="go-explore"]', app).forEach(b=>b.addEventListener('click', ()=>setMode('explore')));
+    return;
+  }
+  // playing
+  const r = arc.round;
+  let body = '';
+  if(r.type==='classify'){
+    body = `<div class="arcade-prompt">① 시대 분류</div>
+      <div class="arcade-q">${esc(r.site.name)}</div>
+      <div class="clue-box">${esc(r.site.region)}<div class="clue-sub">${esc(r.site.period)}</div></div>
+      <div class="era-btns">
+        ${['선사','고대','중세'].map(e=>{
+          let cls=''; let dis='';
+          if(arc.locked){ dis='disabled'; if(e===r.site.era) cls='correct-ans'; else if(e===arc.selEra) cls='wrong-ans'; }
+          return `<button class="era-btn ${cls}" data-action="arc-era" data-era="${e}" ${dis}>${e}<small>${e==='선사'?'동굴·거석':e==='고대'?'문명·그리스·로마':'기독교·비잔틴·고딕'}</small></button>`;
+        }).join('')}
+      </div>`;
+  } else if(r.type==='clue'){
+    body = `<div class="arcade-prompt">② 단서로 유적 맞추기</div>
+      <div class="arcade-q">다음 단서에 맞는 유적은?</div>
+      <div class="clue-box">📍 ${esc(r.site.region)}<div class="clue-sub">🕰️ ${esc(r.site.period)}</div></div>
+      <div class="choices">
+        ${r.options.map((o,i)=>{
+          let cls='', dis='';
+          if(arc.locked){ dis='disabled'; if(o.id===r.site.id) cls='correct'; else if(i===arc.selChoice) cls='wrong'; }
+          return `<button class="choice ${cls}" data-action="arc-choice" data-i="${i}" ${dis}><span class="mark">${String.fromCharCode(65+i)}</span><span>${esc(o.name)}</span></button>`;
+        }).join('')}
+      </div>`;
+  } else {
+    const slots = [0,1,2,3].map(i=>{
+      const id = arc.sortPicked[i]; const s = id?siteById(id):null;
+      return `<div class="sort-slot ${s?'filled':''}" data-action="arc-undo" data-slot="${i}"><span class="slot-n">${i+1}번째</span>${s?`<span>${esc(s.name)}</span>`:'<span>여기에 놓기</span>'}</div>`;
+    }).join('');
+    const left = r.sites.filter(s=>!arc.sortPicked.includes(s.id));
+    const pool = r.sites.map(s=>{
+      const used = arc.sortPicked.includes(s.id);
+      let cls = used?'used':'';
+      if(arc.locked){ if(r.order.findIndex(x=>x.id===s.id)===arc.sortPicked.indexOf(s.id)) cls='correct-ans'; else if(used) cls='wrong-ans'; }
+      return `<button class="sort-card ${cls}" data-action="arc-sort" data-id="${s.id}" ${arc.locked?'disabled':''}><span>${esc(s.name)}</span><small>${esc(s.era)} · ${esc(s.region.split(' (')[0])}</small></button>`;
+    }).join('');
+    body = `<div class="arcade-prompt">③ 연대순 정렬</div>
+      <div class="arcade-q">오래된 유적부터 차례로 놓으세요</div>
+      <div class="sort-slots">${slots}</div>
+      <div class="sort-pool">${pool}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px">놓은 칸을 누르면 되돌릴 수 있어요.</div>`;
+  }
+  app.innerHTML = `<div class="arcade-hud">
+      <div class="hud-group">
+        <span class="hud-pill">⏱️ <b id="arcTime">${fmtTime(arc.timeLeft)}</b></span>
+        <span class="hud-pill">❤️ <b id="arcLives">${'♥'.repeat(Math.max(0,arc.lives))}${'♡'.repeat(Math.max(0,3-arc.lives))}</b></span>
+        <span class="hud-pill">🔥 콤보 <b>${arc.combo}</b></span>
+        <span class="hud-pill">🏆 <b id="arcScore">${arc.score}</b>점</span>
+      </div>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fdf4e2;border:1px solid rgba(255,255,255,.2)" data-action="arc-quit">그만하기</button>
+    </div>
+    <div class="card pad arcade-stage">
+      ${body}
+      ${arc.feedback?`<div class="arcade-feedback ${arc.feedback.ok?'ok':'bad'}">${esc(arc.feedback.text)}</div>`:''}
+      <div class="time-bar" style="margin-top:14px"><div id="arcTimeBar" style="width:${Math.max(0,arc.timeLeft/ARC_TIME*100)}%"></div></div>
+    </div>`;
+  $$('[data-action="arc-era"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    arc.selEra = b.dataset.era; arcadeAnswer(b.dataset.era === r.site.era, [r.site], 100);
+  }));
+  $$('[data-action="arc-choice"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    const i = Number(b.dataset.i); arc.selChoice = i; arcadeAnswer(r.options[i].id === r.site.id, [r.site], 100);
+  }));
+  $$('[data-action="arc-sort"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    if(arc.locked) return;
+    const id = b.dataset.id; if(arc.sortPicked.includes(id)) return;
+    arc.sortPicked.push(id);
+    if(arc.sortPicked.length===r.order.length){
+      const correct = arc.sortPicked.every((x,i)=>x===r.order[i].id);
+      arcadeAnswer(correct, r.sites, 250);
+    } else renderArcade(app);
+  }));
+  $$('[data-action="arc-undo"]', app).forEach(b=>b.addEventListener('click', ()=>{
+    if(arc.locked) return; const i=Number(b.dataset.slot); if(i===arc.sortPicked.length-1){ arc.sortPicked.pop(); renderArcade(app); }
+  }));
+  $$('[data-action="arc-quit"]', app).forEach(b=>b.addEventListener('click', ()=>{ endArcade(); }));
+}
+
+/* ============================================================
+   CODEX MODE
+   ============================================================ */
+function renderCodex(app){
+  const slots = allSlots();
+  const n = stampCount();
+  const eras = ['선사','고대','중세'];
+  const progressPct = Math.round(n/PLAYABLE_TOTAL*100);
+  const sections = eras.map(era=>{
+    const list = slots.filter(s=>s.era===era);
+    const tiles = list.map(s=>{
+      if(!IS_FULL && s.eraOrder > FREE_LIMIT){
+        return `<button class="codex-tile locked" data-era="${s.era}" data-action="codex-locked" data-name="${esc(s.name)}" aria-label="${esc(s.name)} 잠금">
+          <span class="c-num">${String(s.eraOrder).padStart(2,'0')}</span><span class="c-name">${esc(s.name)}</span><span style="font-size:12px">잠금</span></button>`;
+      }
+      const st = !!state.stamps[s.id];
+      return `<button class="codex-tile ${st?'stamped':''}" data-era="${s.era}" data-action="codex-open" data-id="${s.id}" aria-label="${esc(s.name)} ${st?'스탬프':'미탐험'}">
+        <span class="c-num">${String(s.eraOrder).padStart(2,'0')} · ${esc(s.era)}</span><span class="c-name">${esc(s.name)}</span>
+        <span style="font-size:11.5px;color:var(--muted)">${st?'스탬프 완료':'아직 안 만났어요'}</span></button>`;
+    }).join('');
+    return `<section class="codex-era"><h2>${eraBadge(era, true)} ${era==='선사'?'선사 미술':era==='고대'?'고대 미술':'중세 미술'} <span style="font-size:13px;color:var(--muted);font-weight:500">${eraStamped(era)}/${eraTotal(era)}</span></h2><div class="codex-grid">${tiles}</div></section>`;
+  }).join('');
+  app.innerHTML = `<section class="hero hero-condensed">
+      <div class="hero-kicker">📖 40유적 VR 도감</div>
+      <h1>만난 유적은 저절로 도감에 찍힙니다</h1>
+      <p>탐험대·딜레마·아케이드 어느 모드에서 만나든 같은 도감에 스탬프가 쌓여요. 스탬프가 있는 유적을 누르면 요약·핵심 질문·360° VR 링크가 열립니다.</p>
+    </section>
+    ${demoBanner()}
+    <div class="codex-progress">
+      <span class="cp-txt">🏅 내 도감 ${n} / ${PLAYABLE_TOTAL}</span>
+      <div class="bar"><div style="width:${progressPct}%"></div></div>
+      <span style="font-size:13px;color:var(--muted)">${n===PLAYABLE_TOTAL ? (IS_FULL?'40유적 완주!':'체험 4곳 완주!'):'유적을 만날 때마다 +1'}</span>
+    </div>
+    ${sections}`;
+  $$('[data-action="codex-locked"]', app).forEach(b=>b.addEventListener('click', ()=>openLockModal(b.dataset.name)));
+  $$('[data-action="codex-open"]', app).forEach(b=>b.addEventListener('click', ()=>openCodexDetail(b.dataset.id)));
+}
+function openCodexDetail(id){
+  const s = siteById(id); if(!s) return;
+  const st = state.stamps[s.id];
+  const extra = st && st.option!=null && s.dilemma.options[st.option] ? `<div class="compare" style="margin-top:12px"><span class="lbl">내가 고른 딜레마</span><div>${esc(s.dilemma.options[st.option].label)}</div></div>` : '';
+  modalOpen(`<div class="codex-detail-head">${eraBadge(s.era, true)} <span class="chip">${String(s.eraOrder).padStart(2,'0')} / 40</span> ${st?'<span class="stamp-mark">🏅 스탬프 완료</span>':''}</div>
+    <h2 class="session-title" style="margin-top:10px">${esc(s.name)}</h2>
+    <p class="session-sub">${esc(s.subtitle)}</p>
+    <div class="chip-row"><span class="chip">📍 ${esc(s.region)}</span><span class="chip">🕰️ ${esc(s.period)}</span></div>
+    <div class="discovery"><div class="lbl">발견의 순간</div><p>${esc(s.discovery)}</p></div>
+    <div class="keyq">🤔 ${esc(s.keyQuestion)}</div>
+    ${extra}
+    <div class="session-actions">
+      ${s.vrUrl?`<a class="btn btn-primary" href="${esc(s.vrUrl)}" target="_blank" rel="noopener noreferrer">🌐 360° VR 링크 열기</a>`:'<span class="chip">VR 링크 없음</span>'}
+      <button class="btn btn-navy" data-action="codex-go-explore" data-id="${s.id}">🧭 탐험대에서 도전</button>
+      <button class="btn btn-ghost" data-action="modal-close">닫기</button>
+    </div>`);
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(function boot(){
+  document.title = IS_FULL ? '360° VR 미술사 여행 · 40유적 시간 탐험대' : '360° VR 미술사 여행 · 무료 체험판';
+  document.getElementById('brandSub').textContent = IS_FULL ? '선사·고대·중세 40유적 교육 게임' : '무료 체험판 · 선사 앞 4곳';
+  document.getElementById('footEdition').textContent = IS_FULL ? '전체 40유적 완결판 · 전자책 구매자·수업 패키지용' : '무료 체험판 · 전체 40유적판은 전자책 부록 또는 수업 패키지에서';
+  $$('.nav button').forEach(b=>b.addEventListener('click', ()=>{ session=null; setMode(b.dataset.mode); }));
+  const params = new URLSearchParams(window.location.search);
+  let mode = params.get('mode') || 'explore';
+  if(!VALID_MODES.includes(mode)) mode = 'explore';
+  currentMode = mode;
+  $$('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
+  updateTopProgress();
+  render();
+  // expose read-only debug hook for teachers/tests
+  window.VRGame = { get state(){return state;}, SITES, edition: EDITION, setMode };
+})();
+</script>
+</body>
+</html>
